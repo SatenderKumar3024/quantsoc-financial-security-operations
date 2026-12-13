@@ -10,6 +10,10 @@ from .core import Store
 def make_handler(store, tokens):
     page = Path(__file__).with_name("index.html").read_bytes()
     class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            super().setup()
+            self.connection.settimeout(10)
+
         def send_payload(self, status, data, mime="application/json"):
             body = data if isinstance(data,bytes) else json.dumps(data).encode()
             self.send_response(status)
@@ -17,6 +21,7 @@ def make_handler(store, tokens):
             self.send_header("Content-Length",str(len(body)))
             self.send_header("Cache-Control","no-store")
             self.send_header("X-Content-Type-Options","nosniff")
+            self.send_header("Referrer-Policy","no-referrer")
             self.send_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(body)
@@ -62,7 +67,7 @@ def make_handler(store, tokens):
                 elif self.path == "/api/replay":
                     if role != "analyst":
                         raise PermissionError("Analyst required")
-                    result = store.replay()
+                    result = store.replay(data.get("scenario","correlation"))
                 elif self.path == "/api/transition":
                     if role not in {"analyst","approver"}:
                         raise PermissionError("Operator required")

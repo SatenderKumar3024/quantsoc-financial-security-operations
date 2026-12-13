@@ -22,3 +22,13 @@ SHA-256 covers canonical normalized event JSON, not the original HTTP byte strea
 
 ## Acceptance
 Run unittest suite. Exercise the browser workflow with distinct analyst and approver tokens. Confirm that evidence counts, state transitions and audit rows agree. No performance benchmark is asserted.
+
+## v1.1 visual architecture
+
+![System architecture](assets/architecture.svg)
+
+![Incident lifecycle](assets/incident-lifecycle.svg)
+
+![Evidence](assets/evidence-chain.svg)
+
+Analytics queries aggregate all persisted records by source, severity and state. Event, incident and audit lists are bounded to 100 items. The time series represents the latest 60 occupied UTC observation-minute buckets, not a continuous minute grid. Evidence checks in the UI cover the returned incidents. Scenario replay uses synthetic source fixtures, not actual earlier project integrations. The UI polls every three seconds only when enabled. See [capabilities](capabilities.md).

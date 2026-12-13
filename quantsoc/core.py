@@ -4,9 +4,10 @@ import json
 import re
 import sqlite3
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from contextlib import contextmanager
 
-RULE_VERSION = "1.0"
+RULE_VERSION = "1.1"
 RULES = {
     ("TradeShield", "identity.anomaly"): "high",
     ("ModelFortress", "release.denied"): "high",
@@ -65,11 +66,16 @@ class Store:
             CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, timestamp TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL, detail TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS event_correlation ON events(entity,epoch,source);
             """)
+    @contextmanager
     def connect(self):
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
-        return db
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
     def audit(self, db, actor, action, target, detail):
         db.execute("INSERT INTO audit(timestamp,actor,action,target,detail) VALUES(?,?,?,?,?)",
                    (utcnow(),actor,action,target,canonical(detail)))
@@ -95,13 +101,13 @@ class Store:
             pairs = {"TradeShield": ("ModelFortress","release.denied"), "ModelFortress": ("TradeShield","identity.anomaly")}
             if source in pairs:
                 other, kind = pairs[source]
-                match = db.execute("""SELECT i.id FROM events e JOIN evidence v ON v.event_id=e.id
+                match = db.execute("""SELECT i.id,e.body,e.digest FROM events e JOIN evidence v ON v.event_id=e.id
                 JOIN incidents i ON i.id=v.incident_id
                 WHERE e.entity=? AND e.source=? AND e.kind=? AND ABS(e.epoch-?)<=300
                 AND i.status IN ('open','investigating') AND e.digest IS NOT NULL
                 ORDER BY ABS(e.epoch-?), e.id LIMIT 1""",
                 (event["entity_id"],other,kind,epoch,epoch)).fetchone()
-                if match:
+                if match and digest(match["body"]) == match["digest"]:
                     incident = match["id"]
                     db.execute("UPDATE incidents SET severity='critical' WHERE id=?", (incident,))
             if incident is None:
@@ -131,13 +137,32 @@ class Store:
             db.execute("UPDATE incidents SET status=? WHERE id=?", (allowed[1],incident_id))
             self.audit(db,role,action,incident_id,{"from":row["status"],"to":allowed[1],"simulation":True})
             return {"incident_id":incident_id,"status":allowed[1],"simulation":True}
-    def replay(self):
+    def replay(self, scenario="correlation"):
+        options = {
+            "correlation": [("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
+            "market": [("MarketSentinel","surveillance.anomaly")],
+            "identity": [("TradeShield","identity.anomaly")],
+            "model": [("ModelFortress","release.denied")],
+            "availability": [("Infrastructure","feed.interrupted")],
+            "benign": [("TradeShield","health.ok"),("Infrastructure","health.ok")],
+            "duplicate": [("TradeShield","identity.anomaly")],
+            "unrelated": [("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
+            "outside_window": [("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
+            "mixed": [("MarketSentinel","surveillance.anomaly"),("Infrastructure","feed.interrupted"),("TradeShield","health.ok"),("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
+        }
+        if not isinstance(scenario,str) or scenario not in options:
+            raise ValueError("Unknown scenario")
         entity = "lab-" + uuid.uuid4().hex
-        now = utcnow()
+        now = datetime.now(timezone.utc)
         result = []
-        for source, kind in [("TradeShield","identity.anomaly"),("ModelFortress","release.denied")]:
-            result.append(self.ingest({"event_id":uuid.uuid4().hex,"source":source,"event_type":kind,
-                "event_time":now,"entity_id":entity,"asset_id":"synthetic-finance","synthetic":True},source))
+        for index, (source, kind) in enumerate(options[scenario]):
+            event = {"event_id":uuid.uuid4().hex,"source":source,"event_type":kind,
+                "event_time":(now + timedelta(seconds=-301 if scenario=="outside_window" and index==0 else 0)).isoformat(),
+                "entity_id":entity if scenario!="unrelated" or index==0 else entity+"-other",
+                "asset_id":"synthetic-"+source.lower(),"synthetic":True}
+            result.append(self.ingest(event,source))
+            if scenario=="duplicate":
+                result.append(self.ingest(event,source))
         return result
     def state(self):
         with self.connect() as db:
@@ -146,7 +171,16 @@ class Store:
             for i in incidents:
                 i["evidence"] = [{"event":json.loads(r["body"]), "digest":r["digest"],"verified":digest(r["body"])==r["digest"]}
                     for r in db.execute("SELECT e.body,e.digest FROM events e JOIN evidence v ON v.event_id=e.id WHERE v.incident_id=? ORDER BY e.epoch,e.id",(i["id"],))]
-            return {"metrics":{
+            analytics = {
+                "sources": [dict(r) for r in db.execute("SELECT source,COUNT(*) AS count FROM events GROUP BY source ORDER BY source")],
+                "severity": [dict(r) for r in db.execute("SELECT severity,COUNT(*) AS count FROM incidents GROUP BY severity ORDER BY severity")],
+                "status": [dict(r) for r in db.execute("SELECT status,COUNT(*) AS count FROM incidents GROUP BY status ORDER BY status")],
+                "assets": [dict(r) for r in db.execute("SELECT source,COUNT(*) AS events,COUNT(DISTINCT entity) AS entities FROM events GROUP BY source ORDER BY source")],
+                "timeline": [dict(r) for r in db.execute("SELECT substr(observed,1,16) AS minute,COUNT(*) AS count FROM events GROUP BY minute ORDER BY minute DESC LIMIT 60")][::-1],
+                "evidence_count": db.execute("SELECT COUNT(*) FROM evidence").fetchone()[0],
+                "rules": [{"source":s,"type":k,"severity":v,"version":RULE_VERSION} for (s,k),v in sorted(RULES.items())]
+            }
+            return {"analytics":analytics,"metrics":{
                 "events":db.execute("SELECT COUNT(*) FROM events").fetchone()[0],
                 "alerts":db.execute("SELECT COUNT(*) FROM alerts").fetchone()[0],
                 "open_incidents":db.execute("SELECT COUNT(*) FROM incidents WHERE status!='resolved'").fetchone()[0],
