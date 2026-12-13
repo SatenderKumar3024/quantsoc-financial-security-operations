@@ -21,7 +21,7 @@ jobs:
           python -c "from pathlib import Path; p=Path('quantsoc/index.html').read_text(); Path('/tmp/dashboard.js').write_text(p.split('<script>')[1].split('</script>')[0])"
           node --check /tmp/dashboard.js
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
