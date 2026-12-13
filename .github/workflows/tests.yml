@@ -1,5 +1,10 @@
 name: QuantSOC regression tests
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 4 * * 1'
 permissions:
   contents: read
 jobs:
@@ -16,6 +21,11 @@ jobs:
       - run: python -m compileall -q quantsoc tests benchmarks scripts integrations
       - run: python -m unittest discover -s tests -v
       - run: python benchmarks/run.py --runs 20
+      - run: python -m quantsoc.ueba > ueba-evaluation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ueba-evaluation-${{ matrix.python }}
+          path: ueba-evaluation.json
       - name: Check dashboard JavaScript
         run: |
           python -c "from pathlib import Path; p=Path('quantsoc/index.html').read_text(); Path('/tmp/dashboard.js').write_text(p.split('<script>')[1].split('</script>')[0])"
@@ -46,14 +56,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SatenderKumar3024/marketsentinel-ai-surveillance
-          ref: 575ce3bbe7b4a5bd5615be820fb05993b103fd19
+          ref: 4fc052ed7c2efb60aa88ad863cc9ccb4beb21105
           path: upstream/market
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SatenderKumar3024/tradeshield-api-security-lab
-          ref: 8ac612f344de0fde5831dd6394fcbd07a51423e0
+          ref: 82166b1087b938fec7b0490926999d21639df7bb
           path: upstream/trade
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SatenderKumar3024/modelfortress-ai-security-lab
+          ref: 1b68121d29c7fb638ffba36ab321bd0c18d2f79a
+          path: upstream/model
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -62,10 +78,13 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install -r upstream/market/requirements.txt
+      - run: python -m venv /tmp/model-env && /tmp/model-env/bin/pip install -r upstream/model/requirements.txt
       - run: |
           mkdir -p integrations/generated
           python integrations/export_market.py upstream/market integrations/generated/market-export.json
           node integrations/export_trade.mjs upstream/trade integrations/generated/trade-export.json
+          /tmp/model-env/bin/python integrations/export_model.py upstream/model integrations/generated/model-export.json
+          python -m quantsoc.ueba > integrations/generated/ueba-evaluation.json
           python integrations/verify.py integrations/generated
           python scripts/build_replay.py integrations/generated/integration-state.json
       - run: npm install --no-save --package-lock=false playwright@1.56.1
