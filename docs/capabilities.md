@@ -5,7 +5,7 @@
 | Authenticated ingestion and source binding | Implemented | HTTP + core tests |
 | Schema, UTC, idempotency | Implemented | core tests |
 | Four source types | Synthetic replay and API plus pinned upstream export adapters | scenario tests |
-| Deterministic rules | Four versioned rules | Detection workspace |
+| Deterministic rules | Eight versioned rules | Detection workspace |
 | Correlation | Exact entity, 300 s, paired event types | positive and negative tests |
 | Incident workflow | Analyst and approver roles | HTTP end-to-end test |
 | Evidence checks | SHA-256 normalized record | modified digest regression |
@@ -16,14 +16,18 @@
 | Evidence export | Current authenticated snapshot, bounded records | Evidence workspace |
 | Infrastructure health | Synthetic feed interruption rule | scenario |
 | Production SIEM / SOAR | Excluded | local lab only |
-| ML/UEBA | Not implemented | no fabricated scores |
+| ML/UEBA | No QuantSOC-trained detector; source ML findings can be imported | pinned upstream integration tests |
 | External tamper-evident audit | Not implemented | local SQLite trust limitation |
 | Real response, market or broker connection | Excluded | simulation only |
 | GitHub Pages | Not deployed | private repository; local and generated offline replay |
-| Benchmarks | Protocol provided; no claimed numbers until executed | benchmark script |
+| Benchmarks | CI smoke measurements; no production claim | benchmark script |
 
 MarketSentinel and TradeShield are integrated through tested offline export contracts. They are not continuously connected services. ModelFortress is specified in the supplied Project 03 design; no corresponding repository was found in the accessible account list at review time.
 
 Browser regression and screenshot capture: tests/browser.mjs and the Actions browser job. Results are established by workflow execution, not this document.
 
 Version 1.3 adds source-specific integration receipts, persistent screenshot gallery and offline recorded replay. See [integration](integration.md) and [visual guide](visual-guide.md). The release workflow validates and publishes generated evidence only after all jobs succeed.
+
+## Verified release evidence
+
+[GitHub Actions run 49151615056](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions/runs/49151615056): 19 Python tests per supported version, Chromium browser test, upstream integration and permanent evidence publication all succeeded. The upstream fixture produced 14 events, 8 alerts and 8 separate open cases. No critical cross-source case was inferred from unverified identity labels. The [evidence commit](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/commit/2d58513266e0d3e8df4a8cd43e868211f267531a) stores actual screenshots, 16 recorded engine snapshots in the standalone HTML, and generated input exports and mapping receipts. The local authenticated dashboard was browser-tested; the generated offline HTML was built in CI but not independently browser-tested in this run.
