@@ -1,4 +1,4 @@
-# Capability and acceptance matrix — v1.1
+# Capability and acceptance matrix — v1.2
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
@@ -11,7 +11,7 @@
 | Evidence checks | SHA-256 normalized record | modified digest regression |
 | Operational dashboard | Eight interactive views, actual database counts | local HTTP application |
 | Event search | Latest 100 events | explorer |
-| Visualization | Source/severity/state bars, minute activity, source heat tiles, evidence relationships, audit timeline | dashboard |
+| Visualization | Source/state bars, severity donut, minute activity, event disposition Sankey, source treemap, heat tiles, evidence graph, audit timeline | dashboard |
 | Scenario laboratory | Ten fixtures | scenario tests |
 | Evidence export | Current authenticated snapshot, bounded records | Evidence workspace |
 | Infrastructure health | Synthetic feed interruption rule | scenario |
@@ -23,3 +23,5 @@
 | Benchmarks | Protocol provided; no claimed numbers until executed | benchmark script |
 
 Existing projects are sources of design context, not connected runtime dependencies. ModelFortress is specified in the supplied Project 03 design; no corresponding repository was found in the accessible account list at review time.
+
+Browser regression and screenshot capture: tests/browser.mjs and the Actions browser job. Results are established by workflow execution, not this document.

@@ -1,6 +1,6 @@
 <div align="center">
 
-# QuantSOC · v1.1
+# QuantSOC · v1.2
 
 ![QuantSOC financial security operations](docs/assets/hero.svg)
 
@@ -22,12 +22,12 @@
 
 | Workspace | Functional interaction |
 |---|---|
-| Command centre | Database-wide event, alert and incident totals; source, severity, status bars; occupied-minute activity |
+| Command centre | Database-wide event, alert and incident totals; source and status bars, severity donut, minute activity, event disposition Sankey |
 | Event explorer | Source filter and free-text search over latest 100 events |
 | Detection | Runtime rule inventory, alert/no-alert count and correlation explanation |
-| Incident centre | Severity filter, evidence relationships, lifecycle timeline, role-controlled transitions |
+| Incident centre | Severity filter, interactive evidence relationship diagram, lifecycle timeline, role-controlled transitions |
 | Evidence and audit | Digest verification status, audit table, JSON snapshot export |
-| Asset intelligence | Source event and distinct entity counts, intensity matrix |
+| Asset intelligence | Source event and distinct entity counts, intensity matrix, proportional treemap |
 | Architecture | Component boundaries and trust assumptions |
 | Simulation lab | Ten predefined scenarios with actual engine response |
 
@@ -83,7 +83,7 @@ Docker: `docker compose up --build` (tokens printed in container logs; host port
 
 ~~~text
 quantsoc/                 Python engine, HTTP adapter, interactive dashboard
-tests/                    Core, scenario and HTTP regression tests
+tests/                    Core, scenario, HTTP and browser tests
 docs/assets/              Five scalable vector architecture diagrams
 docs/                     Architecture, coverage, walkthrough, benchmark protocol
 benchmarks/               Reproducible local measurement script
@@ -109,3 +109,6 @@ No live integration, ML/UEBA, external evidence checkpoint, SSO, production TLS,
 References: [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [OCSF](https://github.com/ocsf/ocsf-schema), [Sigma](https://github.com/SigmaHQ/sigma), [OpenTelemetry log model](https://opentelemetry.io/docs/specs/otel/logs/data-model/). Engineering references, not claims of conformance.
 
 **Author: Satender Kumar · Cybersecurity × AI × Quantitative Finance**
+
+### Browser verification
+The CI browser job executes the actual dashboard in Chromium, tests the unauthorized and authorized approval path, and captures command-centre, asset, incident and audit screenshots as an Actions artifact. See [Actions](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions). The browser test requires Playwright only in CI or a test environment; the application itself remains standard-library-only.
