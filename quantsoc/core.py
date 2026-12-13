@@ -7,11 +7,15 @@ import uuid
 from datetime import datetime, timezone, timedelta
 from contextlib import contextmanager
 
-RULE_VERSION = "1.1"
+RULE_VERSION = "1.2"
 RULES = {
     ("TradeShield", "identity.anomaly"): "high",
+    ("TradeShield", "identity.authorization_denied"): "high",
+    ("TradeShield", "identity.credential_rejected"): "medium",
     ("ModelFortress", "release.denied"): "high",
     ("MarketSentinel", "surveillance.anomaly"): "medium",
+    ("MarketSentinel", "surveillance.integrity"): "high",
+    ("MarketSentinel", "surveillance.model_unavailable"): "high",
     ("Infrastructure", "feed.interrupted"): "high",
 }
 SOURCES = {s for s, _ in RULES}

@@ -39,3 +39,66 @@ jobs:
           name: dashboard-visual-evidence
           path: artifacts/
           if-no-files-found: ignore
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SatenderKumar3024/marketsentinel-ai-surveillance
+          ref: 575ce3bbe7b4a5bd5615be820fb05993b103fd19
+          path: upstream/market
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SatenderKumar3024/tradeshield-api-security-lab
+          ref: 8ac612f344de0fde5831dd6394fcbd07a51423e0
+          path: upstream/trade
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r upstream/market/requirements.txt
+      - run: |
+          mkdir -p integrations/generated
+          python integrations/export_market.py upstream/market integrations/generated/market-export.json
+          node integrations/export_trade.mjs upstream/trade integrations/generated/trade-export.json
+          python integrations/verify.py integrations/generated
+          python scripts/build_replay.py integrations/generated/integration-state.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-integration-evidence
+          path: |
+            integrations/generated/
+            docs/replay.html
+          if-no-files-found: error
+  publish-evidence:
+    needs: [unittest, browser, integration]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dashboard-visual-evidence
+          path: docs/screenshots
+      - uses: actions/download-artifact@v4
+        with:
+          name: upstream-integration-evidence
+          path: .
+      - name: Commit verified synthetic evidence
+        run: |
+          test -s docs/replay.html
+          test -s integrations/generated/integration-receipts.json
+          for f in command-centre asset-intelligence incident-investigation evidence-audit; do test -s "docs/screenshots/$f.png"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots docs/replay.html integrations/generated
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified QuantSOC v1.3 visual and integration evidence"
+          git push origin HEAD:main

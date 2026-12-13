@@ -1,6 +1,6 @@
 <div align="center">
 
-# QuantSOC · v1.2
+# QuantSOC · v1.3
 
 ![QuantSOC financial security operations](docs/assets/hero.svg)
 
@@ -10,11 +10,11 @@
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB)
 ![Scope](https://img.shields.io/badge/Data-Synthetic-0D9488)
 
-[Architecture](docs/architecture.md) · [Capability matrix](docs/capabilities.md) · [Demo walkthrough](docs/demo-storyboard.md) · [Benchmark protocol](docs/benchmark.md)
+[Architecture](docs/architecture.md) · [Integration](docs/integration.md) · [Security](docs/security.md) · [Visual guide](docs/visual-guide.md) · [Capability matrix](docs/capabilities.md) · [Demo walkthrough](docs/demo-storyboard.md) · [Benchmark protocol](docs/benchmark.md)
 
 </div>
 
-> Executable local defensive laboratory. No real trading, external containment, live data or production certification. Preceding SecureQuant projects are represented by synthetic event producers, not live integrations.
+> Executable local defensive laboratory. No real trading, external containment, live data or production certification. MarketSentinel and TradeShield synthetic outputs are consumed through pinned, tested export adapters. ModelFortress is represented by a synthetic fixture; no live service integration.
 
 ## 01 · Command centre and visual intelligence
 
@@ -33,13 +33,39 @@
 
 The browser polls the running backend when live mode is enabled. Charts reflect actual persisted synthetic event state, not hardcoded KPI values.
 
-## 02 · System architecture
+## 02 · Actual application gallery
+
+The release workflow writes real Chromium captures to the repository after successful tests. These are actual application screenshots of synthetic laboratory state, not UI mockups.
+
+![Command centre](docs/screenshots/command-centre.png)
+
+<details><summary>Asset intelligence, investigation and audit screens</summary>
+
+![Asset intelligence](docs/screenshots/asset-intelligence.png)
+
+![Incident investigation](docs/screenshots/incident-investigation.png)
+
+![Evidence audit](docs/screenshots/evidence-audit.png)
+
+</details>
+
+**Offline replay:** [docs/replay.html](docs/replay.html) (open locally in a browser). This generated standalone file includes recorded Python engine outputs and workflow states. It cannot authorize responses. GitHub does not execute HTML in its source viewer.
+
+## 03 · SecureQuant Lab integration
+
+![Integration architecture](docs/assets/integration.svg)
+
+[Source contracts and reproducibility](docs/integration.md) · [Generated upstream evidence](integrations/generated/) · [Security boundaries](docs/security.md).
+
+The CI integration job runs the actual pinned MarketSentinel and TradeShield engines, imports their synthetic exports and tests idempotent redelivery and identity isolation. Receipts link upstream IDs to QuantSOC event IDs. ModelFortress remains a fixture until its implementation is available.
+
+## 04 · System architecture
 
 ![Architecture](docs/assets/architecture.svg)
 
 [Threat model and architecture](docs/architecture.md). Source-bound tokens, schema validation, normalized event digests, transaction storage, deterministic detections, cross-source entity/time correlation and role-controlled response.
 
-## 03 · Incident investigation and evidence
+## 05 · Incident investigation and evidence
 
 ![Incident state machine](docs/assets/incident-lifecycle.svg)
 
@@ -47,7 +73,7 @@ The browser polls the running backend when live mode is enabled. Charts reflect 
 
 Approve requires a separate approver token and matching evidence digests. No actual external containment occurs. Local SQLite is not a tamper-proof evidence store.
 
-## 04 · Defensive scenario coverage
+## 06 · Defensive scenario coverage
 
 | Scenario | Expected defensive outcome |
 |---|---|
@@ -64,7 +90,7 @@ Approve requires a separate approver token and matching evidence digests. No act
 
 [Walkthrough](docs/demo-storyboard.md) · [Acceptance matrix](docs/capabilities.md)
 
-## 05 · Run locally
+## 07 · Run locally
 
 Python 3.11+; standard library only. Authenticate Git before cloning this private repository.
 
@@ -79,19 +105,22 @@ Open http://127.0.0.1:8765. The terminal prints randomly generated local test to
 
 Docker: `docker compose up --build` (tokens printed in container logs; host port binds to loopback). Use only local test data.
 
-## 06 · Repository structure
+## 08 · Repository structure
 
 ~~~text
 quantsoc/                 Python engine, HTTP adapter, interactive dashboard
 tests/                    Core, scenario, HTTP and browser tests
-docs/assets/              Five scalable vector architecture diagrams
+docs/assets/              Seven scalable vector architecture diagrams
 docs/                     Architecture, coverage, walkthrough, benchmark protocol
 benchmarks/               Reproducible local measurement script
+integrations/             Pinned upstream adapters, generated exports and receipts
+scripts/                  Offline replay builder
+docs/screenshots/         Permanent Chromium screenshots (generated)
 .github/workflows/        CI checks
 Dockerfile / compose.yaml Local container setup
 ~~~
 
-## 07 · Configuration and API
+## 09 · Configuration and API
 
 Environment variables: QUANTSOC_DB, QUANTSOC_PORT, QUANTSOC_ANALYST_TOKEN, QUANTSOC_APPROVER_TOKEN, QUANTSOC_TRADESHIELD_TOKEN, QUANTSOC_MODELFORTRESS_TOKEN, QUANTSOC_MARKETSENTINEL_TOKEN, QUANTSOC_INFRASTRUCTURE_TOKEN. Tokens must be distinct and at least 24 characters. QUANTSOC_HOST defaults to loopback; do not expose this demo publicly.
 
@@ -100,11 +129,11 @@ Environment variables: QUANTSOC_DB, QUANTSOC_PORT, QUANTSOC_ANALYST_TOKEN, QUANT
 - POST /api/replay: analyst, JSON {"scenario":"mixed"}.
 - POST /api/transition: role-authorized incident_id and action.
 
-## 08 · Engineering evidence and limitations
+## 10 · Engineering evidence and limitations
 
 [CI workflow runs](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions) · [Benchmark protocol](docs/benchmark.md). Run `python benchmarks/run.py --runs 100` to measure your hardware. No unmeasured accuracy or performance claims.
 
-No live integration, ML/UEBA, external evidence checkpoint, SSO, production TLS, distributed ingestion, rate limiting, retention automation, organizational independence or external remediation. See the capability matrix for precise boundaries. A synthetic alert is not proof of financial misconduct.
+No continuously connected live services or QuantSOC-trained ML/UEBA, external evidence checkpoint, SSO, production TLS, distributed ingestion, rate limiting, retention automation, organizational independence or external remediation. See the capability matrix for precise boundaries. A synthetic alert is not proof of financial misconduct.
 
 References: [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [OCSF](https://github.com/ocsf/ocsf-schema), [Sigma](https://github.com/SigmaHQ/sigma), [OpenTelemetry log model](https://opentelemetry.io/docs/specs/otel/logs/data-model/). Engineering references, not claims of conformance.
 
