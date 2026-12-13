@@ -1,0 +1,770 @@
+{
+  "synthetic": true,
+  "source_revision": "8ac612f344de0fde5831dd6394fcbd07a51423e0",
+  "run_id": "tradeshield-defensive-fixture",
+  "events": [
+    {
+      "id": "REQ-00001",
+      "name": "Normal human",
+      "identity": "human",
+      "role": "trader",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 201,
+      "decision": "ALLOW",
+      "reason": "ORDER_ACCEPTED",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00001"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "trader"
+        },
+        {
+          "stage": "Authorization",
+          "status": "PASS",
+          "detail": "Account and operation verified"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "PASS",
+          "detail": "Schema and synthetic event-window rate"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "PASS",
+          "detail": "New request key"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "PASS",
+          "detail": "Single-event-loop reservation"
+        },
+        {
+          "stage": "Exchange",
+          "status": "PASS",
+          "detail": "Synthetic exchange accepted"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "PASS",
+          "detail": "Reservation retained"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": {
+        "id": "O1",
+        "account": "A",
+        "instrument": "GOLD-DEMO",
+        "notional": 5000000,
+        "state": "ACCEPTED"
+      },
+      "risk": {
+        "pass": true,
+        "reason": "PASS",
+        "notional": 5000000,
+        "projected": 7000000,
+        "remaining": 3000000,
+        "limit": 10000000
+      },
+      "durationMs": 0.2739399999999961,
+      "time": 1,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00002",
+      "name": "Invalid credential",
+      "identity": "unknown",
+      "role": "unknown",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 401,
+      "decision": "DENY",
+      "reason": "INVALID_OR_EXPIRED",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00002"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "FAIL",
+          "detail": "INVALID_OR_EXPIRED"
+        },
+        {
+          "stage": "Authorization",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": null,
+      "durationMs": 0.012804000000002702,
+      "time": 2,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00003",
+      "name": "Cross-account",
+      "identity": "human",
+      "role": "trader",
+      "account": "B",
+      "endpoint": "POST /orders",
+      "code": 403,
+      "decision": "DENY",
+      "reason": "AUTHORIZATION",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00003"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "trader"
+        },
+        {
+          "stage": "Authorization",
+          "status": "FAIL",
+          "detail": "AUTHORIZATION"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": null,
+      "durationMs": 0.03499399999999753,
+      "time": 3,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00004",
+      "name": "Elevated-risk session",
+      "identity": "algo",
+      "role": "service",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 403,
+      "decision": "DENY",
+      "reason": "AUTHORIZATION",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00004"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "service"
+        },
+        {
+          "stage": "Authorization",
+          "status": "FAIL",
+          "detail": "AUTHORIZATION"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": null,
+      "durationMs": 0.007600999999993974,
+      "time": 4,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00005",
+      "name": "Exposure violation",
+      "identity": "human",
+      "role": "trader",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 422,
+      "decision": "DENY",
+      "reason": "EXPOSURE_LIMIT",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00005"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "trader"
+        },
+        {
+          "stage": "Authorization",
+          "status": "PASS",
+          "detail": "Account and operation verified"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "PASS",
+          "detail": "Schema and synthetic event-window rate"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "PASS",
+          "detail": "New request key"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "FAIL",
+          "detail": "EXPOSURE_LIMIT"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": {
+        "pass": false,
+        "reason": "EXPOSURE_LIMIT",
+        "notional": 5000000,
+        "projected": 12000000,
+        "remaining": -6000000,
+        "limit": 6000000
+      },
+      "durationMs": 0.04939200000000454,
+      "time": 5,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00006",
+      "name": "Unauthorized administration",
+      "identity": "human",
+      "role": "trader",
+      "account": "A",
+      "endpoint": "POST /admin",
+      "code": 403,
+      "decision": "DENY",
+      "reason": "AUTHORIZATION",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00006"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "trader"
+        },
+        {
+          "stage": "Authorization",
+          "status": "FAIL",
+          "detail": "AUTHORIZATION"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": null,
+      "durationMs": 0.006602000000000885,
+      "time": 6,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00007",
+      "name": "ML unavailable",
+      "identity": "human",
+      "role": "trader",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 422,
+      "decision": "DENY",
+      "reason": "EXPOSURE_LIMIT",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00007"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "trader"
+        },
+        {
+          "stage": "Authorization",
+          "status": "PASS",
+          "detail": "Account and operation verified"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "PASS",
+          "detail": "Schema and synthetic event-window rate"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "PASS",
+          "detail": "New request key"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "FAIL",
+          "detail": "EXPOSURE_LIMIT"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": {
+        "pass": false,
+        "reason": "EXPOSURE_LIMIT",
+        "notional": 5000000,
+        "projected": 12000000,
+        "remaining": -2000000,
+        "limit": 10000000
+      },
+      "durationMs": 0.015793000000002166,
+      "time": 7,
+      "mlDown": true
+    },
+    {
+      "id": "REQ-00008",
+      "name": "Identity unavailable",
+      "identity": "unknown",
+      "role": "unknown",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 503,
+      "decision": "DENY",
+      "reason": "IDENTITY_UNAVAILABLE",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00008"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "FAIL",
+          "detail": "IDENTITY_UNAVAILABLE"
+        },
+        {
+          "stage": "Authorization",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": null,
+      "durationMs": 0.004825000000003854,
+      "time": 8,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00009",
+      "name": "Risk storage unavailable",
+      "identity": "human",
+      "role": "trader",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 503,
+      "decision": "DENY",
+      "reason": "RISK_UNAVAILABLE",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00009"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "trader"
+        },
+        {
+          "stage": "Authorization",
+          "status": "PASS",
+          "detail": "Account and operation verified"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "PASS",
+          "detail": "Schema and synthetic event-window rate"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "PASS",
+          "detail": "New request key"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "FAIL",
+          "detail": "RISK_UNAVAILABLE"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": null,
+      "durationMs": 0.011282000000001347,
+      "time": 9,
+      "mlDown": false
+    },
+    {
+      "id": "REQ-00010",
+      "name": "Emergency restriction",
+      "identity": "human",
+      "role": "trader",
+      "account": "A",
+      "endpoint": "POST /orders",
+      "code": 503,
+      "decision": "DENY",
+      "reason": "KILL_SWITCH",
+      "trace": [
+        {
+          "stage": "Receive",
+          "status": "PASS",
+          "detail": "REQ-00010"
+        },
+        {
+          "stage": "Transport fixture",
+          "status": "PASS",
+          "detail": "Local fixture; not TLS verification"
+        },
+        {
+          "stage": "Identity",
+          "status": "PASS",
+          "detail": "trader"
+        },
+        {
+          "stage": "Authorization",
+          "status": "PASS",
+          "detail": "Account and operation verified"
+        },
+        {
+          "stage": "Validation / rate",
+          "status": "PASS",
+          "detail": "Schema and synthetic event-window rate"
+        },
+        {
+          "stage": "Idempotency",
+          "status": "PASS",
+          "detail": "New request key"
+        },
+        {
+          "stage": "Financial risk",
+          "status": "FAIL",
+          "detail": "KILL_SWITCH"
+        },
+        {
+          "stage": "Exchange",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Reconcile",
+          "status": "SKIPPED"
+        },
+        {
+          "stage": "Telemetry",
+          "status": "PASS",
+          "detail": "Decision recorded"
+        }
+      ],
+      "order": null,
+      "risk": null,
+      "durationMs": 0.013239999999996144,
+      "time": 10,
+      "mlDown": false
+    }
+  ],
+  "reviews": [
+    {
+      "id": "REQ-00001",
+      "identity": "human",
+      "score": 62,
+      "features": [
+        1,
+        0
+      ],
+      "model": "seeded-isolation-forest-v1",
+      "band": "OBSERVE"
+    },
+    {
+      "id": "REQ-00002",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "REQ-00003",
+      "identity": "human",
+      "score": 53,
+      "features": [
+        2,
+        0.5
+      ],
+      "model": "seeded-isolation-forest-v1",
+      "band": "OBSERVE"
+    },
+    {
+      "id": "REQ-00004",
+      "identity": "algo",
+      "score": 64,
+      "features": [
+        1,
+        1
+      ],
+      "model": "seeded-isolation-forest-v1",
+      "band": "OBSERVE"
+    },
+    {
+      "id": "REQ-00005",
+      "identity": "human",
+      "score": 55,
+      "features": [
+        3,
+        0.6666666666666666
+      ],
+      "model": "seeded-isolation-forest-v1",
+      "band": "OBSERVE"
+    },
+    {
+      "id": "REQ-00006",
+      "identity": "human",
+      "score": 62,
+      "features": [
+        4,
+        0.75
+      ],
+      "model": "seeded-isolation-forest-v1",
+      "band": "OBSERVE"
+    },
+    {
+      "id": "REQ-00007",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "REQ-00008",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "REQ-00009",
+      "identity": "human",
+      "score": 62,
+      "features": [
+        5,
+        0.8
+      ],
+      "model": "seeded-isolation-forest-v1",
+      "band": "OBSERVE"
+    },
+    {
+      "id": "REQ-00010",
+      "identity": "human",
+      "score": 62,
+      "features": [
+        6,
+        0.8333333333333334
+      ],
+      "model": "seeded-isolation-forest-v1",
+      "band": "OBSERVE"
+    }
+  ]
+}

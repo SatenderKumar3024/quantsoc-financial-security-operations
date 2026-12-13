@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "source_revision": "575ce3bbe7b4a5bd5615be820fb05993b103fd19",
+  "run_id": "marketsentinel-integrity-4042",
+  "incidents": [
+    {
+      "id": "INC-001",
+      "category": "INVALID_SIGNATURE",
+      "account": "A03",
+      "instrument": "GC-SIM",
+      "severity": "high",
+      "events": [
+        12
+      ]
+    },
+    {
+      "id": "INC-002",
+      "category": "UNAUTHORIZED_SOURCE",
+      "account": "A00",
+      "instrument": "GC-SIM",
+      "severity": "high",
+      "events": [
+        25
+      ]
+    },
+    {
+      "id": "INC-003",
+      "category": "SEQUENCE_GAP",
+      "account": "A06",
+      "instrument": "GC-SIM",
+      "severity": "high",
+      "events": [
+        38
+      ]
+    },
+    {
+      "id": "INC-004",
+      "category": "MALFORMED",
+      "account": "A05",
+      "instrument": "GC-SIM",
+      "severity": "high",
+      "events": [
+        51
+      ]
+    }
+  ]
+}

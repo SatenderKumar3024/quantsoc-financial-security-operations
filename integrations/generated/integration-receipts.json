@@ -1,0 +1,176 @@
+[
+  {
+    "source": "MarketSentinel",
+    "source_revision": "575ce3bbe7b4a5bd5615be820fb05993b103fd19",
+    "run_id": "marketsentinel-integrity-4042",
+    "export_sha256": "0ac5a1757394ca38deaff8f3dae5b7123acdc808618f67d73e54a2cd114df70d",
+    "time_basis": "synthetic sequence anchored at 2026-01-01T00:00:00+00:00",
+    "mapping": [
+      {
+        "upstream_id": "INC-001",
+        "category": "INVALID_SIGNATURE",
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:9607e677f66bb97983d68f06"
+      },
+      {
+        "upstream_id": "INC-002",
+        "category": "UNAUTHORIZED_SOURCE",
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:c8a42667d3086eabfb7f5272"
+      },
+      {
+        "upstream_id": "INC-003",
+        "category": "SEQUENCE_GAP",
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:6779bdeac9ef958314d21435"
+      },
+      {
+        "upstream_id": "INC-004",
+        "category": "MALFORMED",
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:b51b5f336893ef745dad44bd"
+      }
+    ],
+    "synthetic": true,
+    "authenticity": "caller-supplied export; not signature verification",
+    "results": [
+      {
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:9607e677f66bb97983d68f06",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "64466938-e49d-47d8-b852-c3f14ac1ad20"
+      },
+      {
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:c8a42667d3086eabfb7f5272",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "2e49d14c-68fb-4c76-ae9f-a2acaff61f8e"
+      },
+      {
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:6779bdeac9ef958314d21435",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "1e651432-ad18-4bea-a4be-5fbb3e0de362"
+      },
+      {
+        "event_id": "marketsentinel:5cf4246047edab803c6089e0:b51b5f336893ef745dad44bd",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "883ada3b-564c-4db6-9750-9bb008b48a3b"
+      }
+    ]
+  },
+  {
+    "source": "TradeShield",
+    "source_revision": "8ac612f344de0fde5831dd6394fcbd07a51423e0",
+    "run_id": "tradeshield-defensive-fixture",
+    "export_sha256": "0d0a50c7e9c312c7fc0cae838a472fa309265a0a592cd20fe71dca772d5baea5",
+    "time_basis": "synthetic sequence anchored at 2026-01-01T00:00:00+00:00",
+    "mapping": [
+      {
+        "upstream_id": "REQ-00001",
+        "category": "ORDER_ACCEPTED",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:4bcf3e0d5bc9a33b03f9f0d5"
+      },
+      {
+        "upstream_id": "REQ-00002",
+        "category": "INVALID_OR_EXPIRED",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:9adc77f1b2681f68662e8e7b"
+      },
+      {
+        "upstream_id": "REQ-00003",
+        "category": "AUTHORIZATION",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:a76400c80489bb696d65380c"
+      },
+      {
+        "upstream_id": "REQ-00004",
+        "category": "AUTHORIZATION",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:41a2f92cb87c9010e37a5a21"
+      },
+      {
+        "upstream_id": "REQ-00005",
+        "category": "EXPOSURE_LIMIT",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:69466650f382612e705a57c3"
+      },
+      {
+        "upstream_id": "REQ-00006",
+        "category": "AUTHORIZATION",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:a6365a50fe7b1a2ed2b85683"
+      },
+      {
+        "upstream_id": "REQ-00007",
+        "category": "EXPOSURE_LIMIT",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:68304b927656fdb148a0cded"
+      },
+      {
+        "upstream_id": "REQ-00008",
+        "category": "IDENTITY_UNAVAILABLE",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:80a16118e6d46af085cd0aaa"
+      },
+      {
+        "upstream_id": "REQ-00009",
+        "category": "RISK_UNAVAILABLE",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:dbdbc277c6db82c42edbc6a5"
+      },
+      {
+        "upstream_id": "REQ-00010",
+        "category": "KILL_SWITCH",
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:4a3144636e2260e88cf3f303"
+      }
+    ],
+    "synthetic": true,
+    "authenticity": "caller-supplied export; not signature verification",
+    "results": [
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:4bcf3e0d5bc9a33b03f9f0d5",
+        "duplicate": false,
+        "alert": false
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:9adc77f1b2681f68662e8e7b",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "cb5a251d-f083-4b07-adf1-e82fde9872d0"
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:a76400c80489bb696d65380c",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "c6290457-931d-42d0-a558-c05d46aa8e46"
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:41a2f92cb87c9010e37a5a21",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "c95182ac-d7b1-4c52-aa61-ca6df60a9ef5"
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:69466650f382612e705a57c3",
+        "duplicate": false,
+        "alert": false
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:a6365a50fe7b1a2ed2b85683",
+        "duplicate": false,
+        "alert": true,
+        "incident_id": "951c8691-027c-49bc-a89c-ea8942811980"
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:68304b927656fdb148a0cded",
+        "duplicate": false,
+        "alert": false
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:80a16118e6d46af085cd0aaa",
+        "duplicate": false,
+        "alert": false
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:dbdbc277c6db82c42edbc6a5",
+        "duplicate": false,
+        "alert": false
+      },
+      {
+        "event_id": "tradeshield:3e144d8819b0fb94f8578caa:4a3144636e2260e88cf3f303",
+        "duplicate": false,
+        "alert": false
+      }
+    ]
+  }
+]
