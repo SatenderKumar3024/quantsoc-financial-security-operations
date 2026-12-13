@@ -71,12 +71,16 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/offline.mjs
+      - run: node tests/visual-qa.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: upstream-integration-evidence
           path: |
             integrations/generated/
             docs/replay.html
+            docs/visual-lab.html
+            docs/screenshots/visual-explorer.png
+            docs/screenshots/visual-explorer-mobile.png
             docs/screenshots/offline-replay.png
           if-no-files-found: error
   publish-evidence:
@@ -98,11 +102,12 @@ jobs:
       - name: Commit verified synthetic evidence
         run: |
           test -s docs/replay.html
+          test -s docs/visual-lab.html
           test -s integrations/generated/integration-receipts.json
-          for f in command-centre asset-intelligence incident-investigation evidence-audit live-processing offline-replay; do test -s "docs/screenshots/$f.png"; done
+          for f in command-centre asset-intelligence incident-investigation evidence-audit live-processing offline-replay visual-explorer visual-explorer-mobile; do test -s "docs/screenshots/$f.png"; done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/screenshots docs/replay.html integrations/generated
+          git add docs/screenshots docs/replay.html docs/visual-lab.html integrations/generated
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish verified QuantSOC v1.4 visual and integration evidence"
+          git commit -m "Publish verified QuantSOC v1.5 visual and integration evidence"
           git push origin HEAD:main

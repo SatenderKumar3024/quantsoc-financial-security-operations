@@ -39,6 +39,7 @@ def main():
     html=html.replace(marker,"const OFFLINE_DATA = "+encoded+";")
     out=ROOT/"docs/replay.html"
     out.write_text(html,encoding="utf-8")
+    (ROOT/"docs/visual-lab.html").write_text(html,encoding="utf-8")
     print("Generated",out,len(snapshots),"snapshots",sum(len(f) for f in frames.values()),"playback frames")
 if __name__=="__main__":
     main()

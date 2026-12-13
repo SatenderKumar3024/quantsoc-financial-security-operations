@@ -1,4 +1,4 @@
-# Capability and acceptance matrix — v1.4
+# Capability and acceptance matrix — v1.5
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
@@ -9,7 +9,7 @@
 | Correlation | Exact entity, 300 s, paired event types | positive and negative tests |
 | Incident workflow | Analyst and approver roles | HTTP end-to-end test |
 | Evidence checks | SHA-256 normalized record | modified digest regression |
-| Operational dashboard | Eight interactive views, actual database counts and global playback controls | local HTTP application |
+| Operational dashboard | Nine interactive views, actual database counts and global playback controls | local HTTP application |
 | Event search | Latest 100 events | explorer |
 | Visualization | Source/state bars, severity donut, minute activity, event disposition Sankey, source treemap, heat tiles, evidence graph, audit timeline | dashboard |
 | Scenario laboratory | Eleven fixtures and cursor-driven playback | scenario tests and browser tests |
@@ -35,3 +35,7 @@ Version 1.3 adds source-specific integration receipts, persistent screenshot gal
 ## v1.4 visual processing acceptance
 
 [Playback guide](playback.md): incremental execution and idempotent cursors, bounded in-memory runs, real 30-second observation buckets, stage trace, independent auto-refresh, and offline frame replay. Browser verification is required for both local and standalone modes. The previous release evidence above is retained as historical evidence, not a v1.4 result.
+
+## v1.5 visual execution
+
+[Visual audit](visual-audit.md): six numbered logical nodes from actual committed delivery outcomes, stage animation and inspection, history, offline seek, conventional HTML entry, interactive component atlas and responsive browser evidence. No stage-level timing claim; no public hosting. Verification status is recorded by the CI workflow and generated screenshot publication.

@@ -1,6 +1,6 @@
 <div align="center">
 
-# QuantSOC · v1.4
+# QuantSOC · v1.5
 
 ![QuantSOC financial security operations](docs/assets/hero.svg)
 
@@ -16,13 +16,23 @@
 
 > Executable local defensive laboratory. No real trading, external containment, live data or production certification. MarketSentinel and TradeShield synthetic outputs are consumed through pinned, tested export adapters. ModelFortress is represented by a synthetic fixture; no live service integration.
 
+## Launch · Interactive HTML and numbered visual execution
+
+[![Visual architecture atlas](docs/assets/architecture-atlas.svg)](docs/assets/architecture-atlas.svg)
+
+**[HTML launch page](docs/index.html)** · **[Visual explorer HTML](docs/visual-lab.html)** · [Visual review and source traceability](docs/visual-audit.md).
+
+Open the checked-out HTML in a browser, not in GitHub's source viewer. The standalone explorer provides step-by-step recorded control outcomes, play/pause, history, previous delivery and seek. The authenticated Python application executes actual local events and exposes the same six-node explorer.
+
+![Actual numbered visual explorer](docs/screenshots/visual-explorer.png)
+
 ## 01 · Command centre and visual intelligence
 
-![Eight workspaces](docs/assets/intelligence-map.svg)
+![Eight original workspaces](docs/assets/intelligence-map.svg)
 
 | Workspace | Functional interaction |
 |---|---|
-| Command centre | Database-wide event, alert and incident totals; source and status bars, severity donut, minute activity, event disposition Sankey |
+| Command centre | Database-wide event, alert and incident totals; source and status bars, severity donut, rolling-second activity, event disposition Sankey |
 | Event explorer | Source filter and free-text search over latest 100 events |
 | Detection | Runtime rule inventory, alert/no-alert count and correlation explanation |
 | Incident centre | Severity filter, interactive evidence relationship diagram, lifecycle timeline, role-controlled transitions |
@@ -30,6 +40,7 @@
 | Asset intelligence | Source event and distinct entity counts, intensity matrix, proportional treemap |
 | Architecture | Component boundaries and trust assumptions |
 | Simulation lab | Eleven scenarios, event-by-event playback and actual engine response |
+| Visual explorer | Six numbered control nodes, stage animation, delivery history, offline seek, interactive architecture atlas |
 
 **Event-by-event processing (v1.4):** prepare a scenario and use Play / Pause / Step with 0.5, 1 or 2 second intervals. Each server-mode step runs the actual Python engine, commits one delivery, and updates charts, the processing trace, and the recent event stream. Auto refresh independently polls for new producer events every second. Offline mode plays previously generated frames, not new processing. [Playback guide](docs/playback.md).
 
@@ -61,7 +72,7 @@ The release workflow writes real Chromium captures to the repository after succe
 
 [Source contracts and reproducibility](docs/integration.md) · [Generated upstream evidence](integrations/generated/) · [Security boundaries](docs/security.md).
 
-The CI integration job runs the actual pinned MarketSentinel and TradeShield engines, imports their synthetic exports and tests idempotent redelivery and identity isolation. Receipts link upstream IDs to QuantSOC event IDs. ModelFortress remains a fixture until its implementation is available.
+The CI integration job runs the actual pinned MarketSentinel and TradeShield engines, imports their synthetic exports and tests idempotent redelivery and identity isolation. Receipts link upstream IDs to QuantSOC event IDs. [ModelFortress](https://github.com/SatenderKumar3024/modelfortress-ai-security-lab) currently contains its initial README; its integration remains a fixture until an engine is available.
 
 ## 04 · System architecture
 
@@ -114,7 +125,7 @@ Docker: `docker compose up --build` (tokens printed in container logs; host port
 ~~~text
 quantsoc/                 Python engine, HTTP adapter, interactive dashboard
 tests/                    Core, scenario, HTTP and browser tests
-docs/assets/              Seven scalable vector architecture diagrams
+docs/assets/              Eight scalable vector architecture diagrams
 docs/                     Architecture, coverage, walkthrough, benchmark protocol
 benchmarks/               Reproducible local measurement script
 integrations/             Pinned upstream adapters, generated exports and receipts

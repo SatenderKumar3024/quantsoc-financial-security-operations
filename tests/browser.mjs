@@ -64,6 +64,17 @@ try {
   await page.locator('#playstatus').getByText('Completed · 15 / 15',{exact:false}).waitFor({timeout:30000});
   assert.equal(await page.locator('#metrics .metric strong').first().textContent(),'19');
   assert.equal(await page.locator('#historychart svg').count(),1);
+  await page.locator('button[data-view="visual"]').click();
+  assert.equal(await page.locator('#processnodes button').count(),6);
+  await page.locator('#visualhistory').selectOption('8');
+  assert.equal(await page.locator('#processnodes [data-status="skipped"]').count(),3);
+  assert.match(await page.locator('#visualsummary').innerText(),/Duplicate/);
+  await page.locator('#stagefirst').click();
+  await page.locator('#stagenext').click();
+  assert.equal(await page.locator('#processnodes [data-status="received"]').count(),1);
+  await page.locator('#atlasnodes button').nth(4).click();
+  assert.match(await page.locator('#atlasdetail').innerText(),/300-second window/);
+  await page.locator('button[data-view="overview"]').click();
   assert.equal(await page.locator('#timechart svg rect').count(),30);
   await page.screenshot({path:'artifacts/live-processing.png',fullPage:true});
   // Inject a separate producer event without clicking refresh.

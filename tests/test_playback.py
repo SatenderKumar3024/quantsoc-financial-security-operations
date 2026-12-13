@@ -19,7 +19,7 @@ class PlaybackTests(unittest.TestCase):
             step=self.p.step(r["run_id"],i)
             counts.append(self.s.state()["metrics"]["events"])
             self.assertEqual(step["cursor"],i+1)
-            self.assertEqual(len(step["stages"]),4)
+            self.assertEqual(len(step["stages"]),6)
         self.assertEqual(counts[:3],[1,2,3])
         self.assertEqual(counts[-1],14)
         self.assertTrue(step["complete"])

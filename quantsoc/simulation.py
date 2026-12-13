@@ -74,13 +74,24 @@ class Playback:
             started=perf_counter()
             result=self.store.ingest(event,event["source"])
             elapsed=(perf_counter()-started)*1000
-            stages=[{"stage":"Schema and source","status":"accepted"},
-                    {"stage":"Deduplication","status":"duplicate" if result["duplicate"] else "new"}]
-            if result["duplicate"]:
-                stages.extend([{"stage":"Detection","status":"skipped"},{"stage":"Incident","status":"skipped"}])
-            else:
-                stages.extend([{"stage":"Detection","status":"matched" if result["alert"] else "no match"},
-                               {"stage":"Incident","status":("correlated" if result.get("correlated") else "created") if result["alert"] else "none"}])
+            # Logical outcomes reconstructed from the committed transaction, not
+            # instrumented per-stage wall-clock spans. The browser only replays them.
+            duplicate=result["duplicate"]
+            alert=not duplicate and result["alert"]
+            stages=[
+                {"stage":"Producer delivery","status":"received",
+                 "detail":event["source"]+" · "+event["event_type"]+" · synthetic planned input"},
+                {"stage":"Schema and source","status":"accepted",
+                 "detail":"Exact event schema, UTC timestamp and expected producer accepted by Store.ingest."},
+                {"stage":"Deduplication","status":"duplicate" if duplicate else "new",
+                 "detail":("Existing identical event; no second write." if duplicate else "New identifier accepted.")+" ID: "+event["event_id"]},
+                {"stage":"Detection","status":"skipped" if duplicate else "matched" if alert else "no match",
+                 "detail":"Not re-evaluated on duplicate." if duplicate else ("Rule matched: "+event["event_type"] if alert else "No configured rule matched the event type.")},
+                {"stage":"Incident","status":"skipped" if duplicate else ("correlated" if result.get("correlated") else "created") if alert else "none",
+                 "detail":("Incident "+result["incident_id"]+" · "+result["severity"] if alert else "No incident action; duplicate." if duplicate else "No alert; no incident created.")},
+                {"stage":"Persistence and audit","status":"skipped" if duplicate else "committed",
+                 "detail":"Original record retained; no duplicate audit write." if duplicate else "New event and applicable alert, evidence and audit records committed in one SQLite transaction."},
+            ]
             response={"run_id":run_id,"scenario":run["scenario"],"cursor":cursor+1,"total":len(events),
                       "complete":cursor+1==len(events),"event":event,"result":result,
                       "stages":stages,"processing_ms":round(elapsed,4)}
