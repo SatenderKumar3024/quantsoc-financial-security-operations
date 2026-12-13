@@ -1,4 +1,4 @@
-# Capability and acceptance matrix — v1.3
+# Capability and acceptance matrix — v1.4
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
@@ -9,10 +9,10 @@
 | Correlation | Exact entity, 300 s, paired event types | positive and negative tests |
 | Incident workflow | Analyst and approver roles | HTTP end-to-end test |
 | Evidence checks | SHA-256 normalized record | modified digest regression |
-| Operational dashboard | Eight interactive views, actual database counts | local HTTP application |
+| Operational dashboard | Eight interactive views, actual database counts and global playback controls | local HTTP application |
 | Event search | Latest 100 events | explorer |
 | Visualization | Source/state bars, severity donut, minute activity, event disposition Sankey, source treemap, heat tiles, evidence graph, audit timeline | dashboard |
-| Scenario laboratory | Ten fixtures | scenario tests |
+| Scenario laboratory | Eleven fixtures and cursor-driven playback | scenario tests and browser tests |
 | Evidence export | Current authenticated snapshot, bounded records | Evidence workspace |
 | Infrastructure health | Synthetic feed interruption rule | scenario |
 | Production SIEM / SOAR | Excluded | local lab only |
@@ -31,3 +31,7 @@ Version 1.3 adds source-specific integration receipts, persistent screenshot gal
 ## Verified release evidence
 
 [GitHub Actions run 49151615056](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions/runs/49151615056): 19 Python tests per supported version, Chromium browser test, upstream integration and permanent evidence publication all succeeded. The upstream fixture produced 14 events, 8 alerts and 8 separate open cases. No critical cross-source case was inferred from unverified identity labels. The [evidence commit](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/commit/2d58513266e0d3e8df4a8cd43e868211f267531a) stores actual screenshots, 16 recorded engine snapshots in the standalone HTML, and generated input exports and mapping receipts. The local authenticated dashboard was browser-tested; the generated offline HTML was built in CI but not independently browser-tested in this run.
+
+## v1.4 visual processing acceptance
+
+[Playback guide](playback.md): incremental execution and idempotent cursors, bounded in-memory runs, real 30-second observation buckets, stage trace, independent auto-refresh, and offline frame replay. Browser verification is required for both local and standalone modes. The previous release evidence above is retained as historical evidence, not a v1.4 result.

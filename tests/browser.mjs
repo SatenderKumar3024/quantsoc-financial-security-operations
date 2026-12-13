@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const dir=await mkdtemp(join(tmpdir(),'quantsoc-'));
 const analyst='a'.repeat(32), approver='b'.repeat(32), url='http://127.0.0.1:18765';
-const proc=spawn(process.env.PYTHON||'python',['-m','quantsoc.server'],{env:{...process.env,QUANTSOC_PORT:'18765',QUANTSOC_HOST:'127.0.0.1',QUANTSOC_DB:join(dir,'lab.db'),QUANTSOC_ANALYST_TOKEN:analyst,QUANTSOC_APPROVER_TOKEN:approver},stdio:'ignore'});
+const proc=spawn(process.env.PYTHON||'python',['-m','quantsoc.server'],{env:{...process.env,QUANTSOC_PORT:'18765',QUANTSOC_HOST:'127.0.0.1',QUANTSOC_DB:join(dir,'lab.db'),QUANTSOC_ANALYST_TOKEN:analyst,QUANTSOC_APPROVER_TOKEN:approver,QUANTSOC_TRADESHIELD_TOKEN:'c'.repeat(32)},stdio:'ignore'});
 let browser;
 try {
   for(let k=0;k<80;k++){try{if((await fetch(url)).ok)break}catch{}await new Promise(r=>setTimeout(r,125));}
@@ -44,8 +44,36 @@ try {
   await page.locator('#caseview').getByText('CRITICAL · resolved',{exact:true}).waitFor();
   await page.locator('button[data-view="evidence"]').click();
   await page.screenshot({path:'artifacts/evidence-audit.png',fullPage:true});
+  // Actual increment-by-increment playback with pause/resume on the dashboard.
+  await page.locator('button[data-view="overview"]').click();
+  await page.locator('#playscenario').selectOption('stream');
+  await page.locator('#prepare').click();
+  await page.locator('#playstatus').getByText('0 / 15',{exact:false}).waitFor();
+  await page.locator('#step').click();
+  await page.locator('#playstatus').getByText('1 / 15',{exact:false}).waitFor();
+  assert.equal(await page.locator('#metrics .metric strong').first().textContent(),'6');
+  await page.locator('#speed').selectOption('1000');
+  await page.locator('#play').click();
+  await page.locator('#playstatus').getByText('2 / 15',{exact:false}).waitFor();
+  await page.locator('#pause').click();
+  const paused=await page.locator('#progress').getAttribute('aria-valuenow');
+  await page.waitForTimeout(1300);
+  assert.equal(await page.locator('#progress').getAttribute('aria-valuenow'),paused);
+  await page.locator('#speed').selectOption('500');
+  await page.locator('#play').click();
+  await page.locator('#playstatus').getByText('Completed · 15 / 15',{exact:false}).waitFor({timeout:30000});
+  assert.equal(await page.locator('#metrics .metric strong').first().textContent(),'19');
+  assert.equal(await page.locator('#historychart svg').count(),1);
+  assert.equal(await page.locator('#timechart svg rect').count(),30);
+  await page.screenshot({path:'artifacts/live-processing.png',fullPage:true});
+  // Inject a separate producer event without clicking refresh.
+  await page.locator('#live').click();
+  const extra=await fetch(url+'/api/events',{method:'POST',headers:{Authorization:'Bearer '+'c'.repeat(32),'Content-Type':'application/json'},body:JSON.stringify({event_id:'external-test',source:'TradeShield',event_type:'health.ok',event_time:new Date().toISOString(),entity_id:'test',asset_id:'lab',synthetic:true})});
+  assert.equal(extra.status,200);
+  await page.waitForFunction(()=>document.querySelector('#metrics .metric strong')?.textContent==='20');
+  await page.locator('#live').click();
   assert.deepEqual(errors,[]);
-  console.log('Browser smoke passed: charts, replay, authorization, recovery, audit; 4 screenshots captured.');
+  console.log('Browser smoke passed: charts, replay, authorization, recovery, audit; 5 screenshots captured; playback, pause/resume and external producer auto refresh verified.');
 }finally{
   if(browser)await browser.close();
   if(proc.exitCode===null){const exited=new Promise(r=>proc.once('exit',r));proc.kill();await exited}

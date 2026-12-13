@@ -1,6 +1,6 @@
 <div align="center">
 
-# QuantSOC · v1.3
+# QuantSOC · v1.4
 
 ![QuantSOC financial security operations](docs/assets/hero.svg)
 
@@ -29,15 +29,19 @@
 | Evidence and audit | Digest verification status, audit table, JSON snapshot export |
 | Asset intelligence | Source event and distinct entity counts, intensity matrix, proportional treemap |
 | Architecture | Component boundaries and trust assumptions |
-| Simulation lab | Ten predefined scenarios with actual engine response |
+| Simulation lab | Eleven scenarios, event-by-event playback and actual engine response |
 
-The browser polls the running backend when live mode is enabled. Charts reflect actual persisted synthetic event state, not hardcoded KPI values.
+**Event-by-event processing (v1.4):** prepare a scenario and use Play / Pause / Step with 0.5, 1 or 2 second intervals. Each server-mode step runs the actual Python engine, commits one delivery, and updates charts, the processing trace, and the recent event stream. Auto refresh independently polls for new producer events every second. Offline mode plays previously generated frames, not new processing. [Playback guide](docs/playback.md).
 
 ## 02 · Actual application gallery
 
 The release workflow writes real Chromium captures to the repository after successful tests. These are actual application screenshots of synthetic laboratory state, not UI mockups.
 
 ![Command centre](docs/screenshots/command-centre.png)
+
+![Live processing](docs/screenshots/live-processing.png)
+
+![Offline event-by-event replay](docs/screenshots/offline-replay.png)
 
 <details><summary>Asset intelligence, investigation and audit screens</summary>
 
@@ -49,7 +53,7 @@ The release workflow writes real Chromium captures to the repository after succe
 
 </details>
 
-**Offline replay:** [docs/replay.html](docs/replay.html) (open locally in a browser). This generated standalone file includes recorded Python engine outputs and workflow states. It cannot authorize responses. GitHub does not execute HTML in its source viewer.
+**Offline replay:** [docs/replay.html](docs/replay.html) (open locally in a browser). This generated standalone file includes recorded Python engine outputs, event-by-event frames and workflow states. It cannot authorize responses. GitHub does not execute HTML in its source viewer.
 
 ## 03 · SecureQuant Lab integration
 
@@ -101,7 +105,7 @@ python -m unittest discover -s tests -v
 python -m quantsoc.server
 ~~~
 
-Open http://127.0.0.1:8765. The terminal prints randomly generated local test tokens; enter the analyst token, connect, open Simulation lab, execute Mixed, then investigate a case. Enter the separate approver token when approving. Restart generates new tokens unless configured. SQLite state persists; use a separate QUANTSOC_DB path for a fresh demonstration. No GitHub Pages deployment is asserted for this private repository.
+Open http://127.0.0.1:8765. The terminal prints randomly generated local test tokens; enter the analyst token, connect, open Simulation lab, execute Mixed, then investigate a case. For live visualization select Mixed stream in the global playback panel, Prepare, then Play. Enter the separate approver token when approving. Restart generates new tokens unless configured. SQLite state persists; use a separate QUANTSOC_DB path for a fresh demonstration. No GitHub Pages deployment is asserted for this private repository. GitHub's HTML file viewer does not execute the application. Use the local server or open docs/replay.html in a browser.
 
 Docker: `docker compose up --build` (tokens printed in container logs; host port binds to loopback). Use only local test data.
 
@@ -127,6 +131,8 @@ Environment variables: QUANTSOC_DB, QUANTSOC_PORT, QUANTSOC_ANALYST_TOKEN, QUANT
 - GET /api/state: authenticated analyst/approver snapshot.
 - POST /api/events: source token and exact event schema (event_id, source, event_type, event_time UTC ISO, entity_id, asset_id, synthetic=true).
 - POST /api/replay: analyst, JSON {"scenario":"mixed"}.
+- POST /api/playback/start: analyst, JSON {"scenario":"stream"}; returns run ID and initial cursor.
+- POST /api/playback/step: analyst, JSON {"run_id":"...","cursor":0}; processes one delivery, cursor retries return the same result.
 - POST /api/transition: role-authorized incident_id and action.
 
 ## 10 · Engineering evidence and limitations
@@ -141,3 +147,7 @@ References: [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [
 
 ### Browser verification
 The CI browser job executes the actual dashboard in Chromium, tests the unauthorized and authorized approval path, and captures command-centre, asset, incident and audit screenshots as an Actions artifact. See [Actions](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions). The browser test requires Playwright only in CI or a test environment; the application itself remains standard-library-only.
+
+## Live processing verification
+
+[Playback controls and precise semantics](docs/playback.md). Browser CI exercises incremental ingestion, pause/resume, separate producer delivery while auto refresh is enabled, and the standalone offline file with no network. See the actual workflow result before asserting a successful release.

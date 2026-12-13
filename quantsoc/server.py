@@ -6,9 +6,11 @@ import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from .core import Store
+from .simulation import Playback
 
 def make_handler(store, tokens):
     page = Path(__file__).with_name("index.html").read_bytes()
+    playback = Playback(store)
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
             super().setup()
@@ -68,6 +70,14 @@ def make_handler(store, tokens):
                     if role != "analyst":
                         raise PermissionError("Analyst required")
                     result = store.replay(data.get("scenario","correlation"))
+                elif self.path == "/api/playback/start":
+                    if role != "analyst":
+                        raise PermissionError("Analyst required")
+                    result = playback.start(data.get("scenario"))
+                elif self.path == "/api/playback/step":
+                    if role != "analyst":
+                        raise PermissionError("Analyst required")
+                    result = playback.step(data.get("run_id"),data.get("cursor"))
                 elif self.path == "/api/transition":
                     if role not in {"analyst","approver"}:
                         raise PermissionError("Operator required")

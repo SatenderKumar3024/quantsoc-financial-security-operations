@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 from contextlib import contextmanager
 
-RULE_VERSION = "1.2"
+RULE_VERSION = "1.3"
 RULES = {
     ("TradeShield", "identity.anomaly"): "high",
     ("TradeShield", "identity.authorization_denied"): "high",
@@ -103,7 +103,7 @@ class Store:
             db.execute("INSERT INTO alerts VALUES(?,?,?)", (key,severity,RULE_VERSION))
             incident = None
             pairs = {"TradeShield": ("ModelFortress","release.denied"), "ModelFortress": ("TradeShield","identity.anomaly")}
-            if source in pairs:
+            if (source,event["event_type"]) in {("TradeShield","identity.anomaly"),("ModelFortress","release.denied")}:
                 other, kind = pairs[source]
                 match = db.execute("""SELECT i.id,e.body,e.digest FROM events e JOIN evidence v ON v.event_id=e.id
                 JOIN incidents i ON i.id=v.incident_id
@@ -114,13 +114,14 @@ class Store:
                 if match and digest(match["body"]) == match["digest"]:
                     incident = match["id"]
                     db.execute("UPDATE incidents SET severity='critical' WHERE id=?", (incident,))
+            correlated = incident is not None
             if incident is None:
                 incident = str(uuid.uuid4())
                 db.execute("INSERT INTO incidents VALUES(?,?,?,?,?)",
                            (incident,event["entity_id"],"open",severity,utcnow()))
             db.execute("INSERT INTO evidence VALUES(?,?)", (incident,key))
             self.audit(db, "rule-engine", "alert.linked", incident, {"event_id":key,"rule_version":RULE_VERSION})
-            return {"event_id":key,"duplicate":False,"alert":True,"incident_id":incident}
+            return {"event_id":key,"duplicate":False,"alert":True,"incident_id":incident,"correlated":correlated,"severity":"critical" if correlated else severity}
     def transition(self, incident_id, action, role):
         if not isinstance(incident_id,str) or not isinstance(action,str):
             raise ValueError("Invalid transition")
@@ -142,32 +143,8 @@ class Store:
             self.audit(db,role,action,incident_id,{"from":row["status"],"to":allowed[1],"simulation":True})
             return {"incident_id":incident_id,"status":allowed[1],"simulation":True}
     def replay(self, scenario="correlation"):
-        options = {
-            "correlation": [("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
-            "market": [("MarketSentinel","surveillance.anomaly")],
-            "identity": [("TradeShield","identity.anomaly")],
-            "model": [("ModelFortress","release.denied")],
-            "availability": [("Infrastructure","feed.interrupted")],
-            "benign": [("TradeShield","health.ok"),("Infrastructure","health.ok")],
-            "duplicate": [("TradeShield","identity.anomaly")],
-            "unrelated": [("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
-            "outside_window": [("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
-            "mixed": [("MarketSentinel","surveillance.anomaly"),("Infrastructure","feed.interrupted"),("TradeShield","health.ok"),("TradeShield","identity.anomaly"),("ModelFortress","release.denied")],
-        }
-        if not isinstance(scenario,str) or scenario not in options:
-            raise ValueError("Unknown scenario")
-        entity = "lab-" + uuid.uuid4().hex
-        now = datetime.now(timezone.utc)
-        result = []
-        for index, (source, kind) in enumerate(options[scenario]):
-            event = {"event_id":uuid.uuid4().hex,"source":source,"event_type":kind,
-                "event_time":(now + timedelta(seconds=-301 if scenario=="outside_window" and index==0 else 0)).isoformat(),
-                "entity_id":entity if scenario!="unrelated" or index==0 else entity+"-other",
-                "asset_id":"synthetic-"+source.lower(),"synthetic":True}
-            result.append(self.ingest(event,source))
-            if scenario=="duplicate":
-                result.append(self.ingest(event,source))
-        return result
+        from .simulation import plan
+        return [self.ingest(e,e["source"]) for e in plan(scenario)]
     def state(self):
         with self.connect() as db:
             db.execute("BEGIN")
@@ -175,7 +152,18 @@ class Store:
             for i in incidents:
                 i["evidence"] = [{"event":json.loads(r["body"]), "digest":r["digest"],"verified":digest(r["body"])==r["digest"]}
                     for r in db.execute("SELECT e.body,e.digest FROM events e JOIN evidence v ON v.event_id=e.id WHERE v.incident_id=? ORDER BY e.epoch,e.id",(i["id"],))]
+            now=datetime.now(timezone.utc).replace(microsecond=0)
+            start=now-timedelta(seconds=29)
+            # Fractional-second UTC strings sort before the same second's +00:00.
+            # Query uses a prefix lower bound to include that first second.
+            counts={r["second"]:r["count"] for r in db.execute(
+                "SELECT substr(observed,1,19) AS second,COUNT(*) AS count FROM events WHERE observed>=? GROUP BY second",
+                (start.isoformat(timespec="seconds")[:19],))}
+            recent=[{"second":(start+timedelta(seconds=i)).isoformat(timespec="seconds")[:19],
+                     "count":counts.get((start+timedelta(seconds=i)).isoformat(timespec="seconds")[:19],0)} for i in range(30)]
             analytics = {
+                "recent_seconds":recent,
+                "snapshot_time":now.isoformat(),
                 "sources": [dict(r) for r in db.execute("SELECT source,COUNT(*) AS count FROM events GROUP BY source ORDER BY source")],
                 "severity": [dict(r) for r in db.execute("SELECT severity,COUNT(*) AS count FROM incidents GROUP BY severity ORDER BY severity")],
                 "status": [dict(r) for r in db.execute("SELECT status,COUNT(*) AS count FROM incidents GROUP BY status ORDER BY status")],
