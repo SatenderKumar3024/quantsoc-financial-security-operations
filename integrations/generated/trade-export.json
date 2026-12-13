@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "source_revision": "8ac612f344de0fde5831dd6394fcbd07a51423e0",
+  "source_revision": "82166b1087b938fec7b0490926999d21639df7bb",
   "run_id": "tradeshield-defensive-fixture",
   "events": [
     {
@@ -80,7 +80,7 @@
         "remaining": 3000000,
         "limit": 10000000
       },
-      "durationMs": 0.3418849999999978,
+      "durationMs": 0.2847620000000006,
       "time": 1,
       "mlDown": false
     },
@@ -142,7 +142,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.015278000000002123,
+      "durationMs": 0.012899000000004435,
       "time": 2,
       "mlDown": false
     },
@@ -205,7 +205,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.041046999999998945,
+      "durationMs": 0.03572300000000439,
       "time": 3,
       "mlDown": false
     },
@@ -268,7 +268,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.011442000000002395,
+      "durationMs": 0.008271999999998059,
       "time": 4,
       "mlDown": false
     },
@@ -341,7 +341,7 @@
         "remaining": -6000000,
         "limit": 6000000
       },
-      "durationMs": 0.08190199999999948,
+      "durationMs": 0.05425000000000324,
       "time": 5,
       "mlDown": false
     },
@@ -404,7 +404,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.011170999999997377,
+      "durationMs": 0.0071810000000027685,
       "time": 6,
       "mlDown": false
     },
@@ -477,7 +477,7 @@
         "remaining": -2000000,
         "limit": 10000000
       },
-      "durationMs": 0.024225000000001273,
+      "durationMs": 0.015934000000001447,
       "time": 7,
       "mlDown": true
     },
@@ -539,7 +539,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.007244000000000028,
+      "durationMs": 0.005117999999995959,
       "time": 8,
       "mlDown": false
     },
@@ -605,7 +605,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.019064999999997667,
+      "durationMs": 0.011846999999995944,
       "time": 9,
       "mlDown": false
     },
@@ -671,7 +671,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.019244999999997958,
+      "durationMs": 0.014251000000001568,
       "time": 10,
       "mlDown": false
     }

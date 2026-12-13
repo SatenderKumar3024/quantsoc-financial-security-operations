@@ -2,131 +2,135 @@
   "analytics": {
     "recent_seconds": [
       {
-        "second": "2026-12-13T19:24:14",
+        "second": "2026-12-13T20:10:30",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:15",
+        "second": "2026-12-13T20:10:31",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:16",
+        "second": "2026-12-13T20:10:32",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:17",
+        "second": "2026-12-13T20:10:33",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:18",
+        "second": "2026-12-13T20:10:34",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:19",
+        "second": "2026-12-13T20:10:35",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:20",
+        "second": "2026-12-13T20:10:36",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:21",
+        "second": "2026-12-13T20:10:37",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:22",
+        "second": "2026-12-13T20:10:38",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:23",
+        "second": "2026-12-13T20:10:39",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:24",
+        "second": "2026-12-13T20:10:40",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:25",
+        "second": "2026-12-13T20:10:41",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:26",
+        "second": "2026-12-13T20:10:42",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:27",
+        "second": "2026-12-13T20:10:43",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:28",
+        "second": "2026-12-13T20:10:44",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:29",
+        "second": "2026-12-13T20:10:45",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:30",
+        "second": "2026-12-13T20:10:46",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:31",
+        "second": "2026-12-13T20:10:47",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:32",
+        "second": "2026-12-13T20:10:48",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:33",
+        "second": "2026-12-13T20:10:49",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:34",
+        "second": "2026-12-13T20:10:50",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:35",
+        "second": "2026-12-13T20:10:51",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:36",
+        "second": "2026-12-13T20:10:52",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:37",
+        "second": "2026-12-13T20:10:53",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:38",
+        "second": "2026-12-13T20:10:54",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:39",
+        "second": "2026-12-13T20:10:55",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:40",
+        "second": "2026-12-13T20:10:56",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:41",
+        "second": "2026-12-13T20:10:57",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:42",
+        "second": "2026-12-13T20:10:58",
         "count": 0
       },
       {
-        "second": "2026-12-13T19:24:43",
-        "count": 14
+        "second": "2026-12-13T20:10:59",
+        "count": 17
       }
     ],
-    "snapshot_time": "2026-12-13T19:24:43+00:00",
+    "snapshot_time": "2026-12-13T20:10:59+00:00",
     "sources": [
       {
         "source": "MarketSentinel",
         "count": 4
+      },
+      {
+        "source": "ModelFortress",
+        "count": 3
       },
       {
         "source": "TradeShield",
@@ -136,7 +140,7 @@
     "severity": [
       {
         "severity": "high",
-        "count": 7
+        "count": 8
       },
       {
         "severity": "medium",
@@ -146,7 +150,7 @@
     "status": [
       {
         "status": "open",
-        "count": 8
+        "count": 9
       }
     ],
     "assets": [
@@ -156,6 +160,11 @@
         "entities": 4
       },
       {
+        "source": "ModelFortress",
+        "events": 3,
+        "entities": 1
+      },
+      {
         "source": "TradeShield",
         "events": 10,
         "entities": 3
@@ -163,75 +172,104 @@
     ],
     "timeline": [
       {
-        "minute": "2026-12-13T19:24",
-        "count": 14
+        "minute": "2026-12-13T20:10",
+        "count": 17
       }
     ],
-    "evidence_count": 8,
+    "evidence_count": 9,
     "rules": [
+      {
+        "source": "Infrastructure",
+        "type": "behavior.anomaly",
+        "severity": "high",
+        "version": "1.6"
+      },
       {
         "source": "Infrastructure",
         "type": "feed.interrupted",
         "severity": "high",
-        "version": "1.3"
+        "version": "1.6"
       },
       {
         "source": "MarketSentinel",
         "type": "surveillance.anomaly",
         "severity": "medium",
-        "version": "1.3"
+        "version": "1.6"
       },
       {
         "source": "MarketSentinel",
         "type": "surveillance.integrity",
         "severity": "high",
-        "version": "1.3"
+        "version": "1.6"
       },
       {
         "source": "MarketSentinel",
         "type": "surveillance.model_unavailable",
         "severity": "high",
-        "version": "1.3"
+        "version": "1.6"
       },
       {
         "source": "ModelFortress",
         "type": "release.denied",
         "severity": "high",
-        "version": "1.3"
+        "version": "1.6"
       },
       {
         "source": "TradeShield",
         "type": "identity.anomaly",
         "severity": "high",
-        "version": "1.3"
+        "version": "1.6"
       },
       {
         "source": "TradeShield",
         "type": "identity.authorization_denied",
         "severity": "high",
-        "version": "1.3"
+        "version": "1.6"
       },
       {
         "source": "TradeShield",
         "type": "identity.credential_rejected",
         "severity": "medium",
-        "version": "1.3"
+        "version": "1.6"
       }
     ]
   },
   "metrics": {
-    "events": 14,
-    "alerts": 8,
-    "open_incidents": 8,
+    "events": 17,
+    "alerts": 9,
+    "open_incidents": 9,
     "critical_open": 0
   },
+  "behavior": [],
   "incidents": [
     {
-      "id": "d1ab7666-5350-4ef5-95b4-9e25ee2e70b1",
+      "id": "44757adc-a446-42f2-b9d4-13a89854ce15",
+      "entity": "modelfortress:fca6ec9aea12d5c3b93298d3:d5cfa64a1fdb318a865ebeff",
+      "status": "open",
+      "severity": "high",
+      "created": "2026-12-13T20:10:59.138567+00:00",
+      "evidence": [
+        {
+          "event": {
+            "asset_id": "modelfortress:a26e4f4ed3588c73206cd178",
+            "entity_id": "modelfortress:fca6ec9aea12d5c3b93298d3:d5cfa64a1fdb318a865ebeff",
+            "event_id": "modelfortress:fca6ec9aea12d5c3b93298d3:2952066345846884326ddb50",
+            "event_time": "2026-01-01T00:00:02+00:00",
+            "event_type": "release.denied",
+            "source": "ModelFortress",
+            "synthetic": true
+          },
+          "digest": "bed89ef7e0d93d8afdc3d4d174383a45c389d5301384cf244aed48ad7f9ab11f",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "5e69db6c-f323-42f7-b265-d44ea524723d",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
       "status": "open",
       "severity": "high",
-      "created": "2026-12-13T19:24:43.249853+00:00",
+      "created": "2026-12-13T20:10:59.123518+00:00",
       "evidence": [
         {
           "event": {
@@ -249,11 +287,11 @@
       ]
     },
     {
-      "id": "9f346b64-a55b-4503-abcc-a33d01cf1634",
+      "id": "d223592d-d9a9-4776-afb9-a29df49d6401",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:2f63f1edd8b2c3926f52154e",
       "status": "open",
       "severity": "high",
-      "created": "2026-12-13T19:24:43.247077+00:00",
+      "created": "2026-12-13T20:10:59.119946+00:00",
       "evidence": [
         {
           "event": {
@@ -271,11 +309,11 @@
       ]
     },
     {
-      "id": "94bbbe46-5cae-4793-9518-db89b021444c",
+      "id": "2bc8dbca-c26b-454c-9f09-7f3459333f2e",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
       "status": "open",
       "severity": "high",
-      "created": "2026-12-13T19:24:43.245494+00:00",
+      "created": "2026-12-13T20:10:59.118574+00:00",
       "evidence": [
         {
           "event": {
@@ -293,11 +331,11 @@
       ]
     },
     {
-      "id": "adada375-fab1-41ba-bf3e-6294db66780c",
+      "id": "68297078-0d9d-4d20-ab1a-ea187200cc2f",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:b23a6a8439c0dde5515893e7",
       "status": "open",
       "severity": "medium",
-      "created": "2026-12-13T19:24:43.244019+00:00",
+      "created": "2026-12-13T20:10:59.117458+00:00",
       "evidence": [
         {
           "event": {
@@ -315,11 +353,11 @@
       ]
     },
     {
-      "id": "9aafbbe9-7479-4b0c-9bfa-1694be6d59e4",
+      "id": "8de41eab-5622-4e9a-865e-778f6ba211cc",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:f6a9ad20c25b8e98b9f981eb",
       "status": "open",
       "severity": "high",
-      "created": "2026-12-13T19:24:43.239948+00:00",
+      "created": "2026-12-13T20:10:59.113354+00:00",
       "evidence": [
         {
           "event": {
@@ -337,11 +375,11 @@
       ]
     },
     {
-      "id": "8c48ea2d-d499-4fbf-98af-1d05041add0b",
+      "id": "269e90f3-61a9-4346-84e2-f0f0e9de642f",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:6d73768d2d05e4f68942dce1",
       "status": "open",
       "severity": "high",
-      "created": "2026-12-13T19:24:43.238458+00:00",
+      "created": "2026-12-13T20:10:59.111592+00:00",
       "evidence": [
         {
           "event": {
@@ -359,11 +397,11 @@
       ]
     },
     {
-      "id": "9a837a74-5e62-4e13-8f8e-e5f65497b9b1",
+      "id": "c55ce09f-8da6-480a-bff6-fa0693dcd5e1",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:d0d2c6a1070df8af6c62c098",
       "status": "open",
       "severity": "high",
-      "created": "2026-12-13T19:24:43.237089+00:00",
+      "created": "2026-12-13T20:10:59.109751+00:00",
       "evidence": [
         {
           "event": {
@@ -381,11 +419,11 @@
       ]
     },
     {
-      "id": "c3633a58-d74d-424c-8a21-e07553f6f2c9",
+      "id": "d2d1e371-310b-42ca-8903-28bf217095fe",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:6d9145c86bba9558be49abf9",
       "status": "open",
       "severity": "high",
-      "created": "2026-12-13T19:24:43.235730+00:00",
+      "created": "2026-12-13T20:10:59.108627+00:00",
       "evidence": [
         {
           "event": {
@@ -405,108 +443,161 @@
   ],
   "events": [
     {
+      "id": "modelfortress:fca6ec9aea12d5c3b93298d3:2952066345846884326ddb50",
+      "source": "ModelFortress",
+      "kind": "release.denied",
+      "entity": "modelfortress:fca6ec9aea12d5c3b93298d3:d5cfa64a1fdb318a865ebeff",
+      "observed": "2026-12-13T20:10:59.138311+00:00"
+    },
+    {
+      "id": "modelfortress:fca6ec9aea12d5c3b93298d3:3d7e28f64abb6593a8f8262b",
+      "source": "ModelFortress",
+      "kind": "release.verified",
+      "entity": "modelfortress:fca6ec9aea12d5c3b93298d3:d5cfa64a1fdb318a865ebeff",
+      "observed": "2026-12-13T20:10:59.137266+00:00"
+    },
+    {
+      "id": "modelfortress:fca6ec9aea12d5c3b93298d3:4929bd40c39ac974cba2ec9f",
+      "source": "ModelFortress",
+      "kind": "release.verified",
+      "entity": "modelfortress:fca6ec9aea12d5c3b93298d3:d5cfa64a1fdb318a865ebeff",
+      "observed": "2026-12-13T20:10:59.133835+00:00"
+    },
+    {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:4a3144636e2260e88cf3f303",
       "source": "TradeShield",
       "kind": "gateway.decision",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
-      "observed": "2026-12-13T19:24:43.254944+00:00"
+      "observed": "2026-12-13T20:10:59.130600+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:dbdbc277c6db82c42edbc6a5",
       "source": "TradeShield",
       "kind": "gateway.decision",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
-      "observed": "2026-12-13T19:24:43.253511+00:00"
+      "observed": "2026-12-13T20:10:59.128434+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:80a16118e6d46af085cd0aaa",
       "source": "TradeShield",
       "kind": "gateway.decision",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:b23a6a8439c0dde5515893e7",
-      "observed": "2026-12-13T19:24:43.252231+00:00"
+      "observed": "2026-12-13T20:10:59.126305+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:68304b927656fdb148a0cded",
       "source": "TradeShield",
       "kind": "gateway.decision",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
-      "observed": "2026-12-13T19:24:43.251110+00:00"
+      "observed": "2026-12-13T20:10:59.125268+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:a6365a50fe7b1a2ed2b85683",
       "source": "TradeShield",
       "kind": "identity.authorization_denied",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
-      "observed": "2026-12-13T19:24:43.249686+00:00"
+      "observed": "2026-12-13T20:10:59.123386+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:69466650f382612e705a57c3",
       "source": "TradeShield",
       "kind": "gateway.decision",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
-      "observed": "2026-12-13T19:24:43.248496+00:00"
+      "observed": "2026-12-13T20:10:59.121648+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:41a2f92cb87c9010e37a5a21",
       "source": "TradeShield",
       "kind": "identity.authorization_denied",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:2f63f1edd8b2c3926f52154e",
-      "observed": "2026-12-13T19:24:43.246902+00:00"
+      "observed": "2026-12-13T20:10:59.119782+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:a76400c80489bb696d65380c",
       "source": "TradeShield",
       "kind": "identity.authorization_denied",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
-      "observed": "2026-12-13T19:24:43.245279+00:00"
+      "observed": "2026-12-13T20:10:59.118435+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:9adc77f1b2681f68662e8e7b",
       "source": "TradeShield",
       "kind": "identity.credential_rejected",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:b23a6a8439c0dde5515893e7",
-      "observed": "2026-12-13T19:24:43.243850+00:00"
+      "observed": "2026-12-13T20:10:59.117326+00:00"
     },
     {
       "id": "tradeshield:3e144d8819b0fb94f8578caa:4bcf3e0d5bc9a33b03f9f0d5",
       "source": "TradeShield",
       "kind": "gateway.decision",
       "entity": "tradeshield:3e144d8819b0fb94f8578caa:79a5478768d2447431a90f7f",
-      "observed": "2026-12-13T19:24:43.242632+00:00"
+      "observed": "2026-12-13T20:10:59.116345+00:00"
     },
     {
       "id": "marketsentinel:5cf4246047edab803c6089e0:b51b5f336893ef745dad44bd",
       "source": "MarketSentinel",
       "kind": "surveillance.integrity",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:f6a9ad20c25b8e98b9f981eb",
-      "observed": "2026-12-13T19:24:43.239780+00:00"
+      "observed": "2026-12-13T20:10:59.113226+00:00"
     },
     {
       "id": "marketsentinel:5cf4246047edab803c6089e0:6779bdeac9ef958314d21435",
       "source": "MarketSentinel",
       "kind": "surveillance.integrity",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:6d73768d2d05e4f68942dce1",
-      "observed": "2026-12-13T19:24:43.238257+00:00"
+      "observed": "2026-12-13T20:10:59.111462+00:00"
     },
     {
       "id": "marketsentinel:5cf4246047edab803c6089e0:c8a42667d3086eabfb7f5272",
       "source": "MarketSentinel",
       "kind": "surveillance.integrity",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:d0d2c6a1070df8af6c62c098",
-      "observed": "2026-12-13T19:24:43.236915+00:00"
+      "observed": "2026-12-13T20:10:59.109614+00:00"
     },
     {
       "id": "marketsentinel:5cf4246047edab803c6089e0:9607e677f66bb97983d68f06",
       "source": "MarketSentinel",
       "kind": "surveillance.integrity",
       "entity": "marketsentinel:5cf4246047edab803c6089e0:6d9145c86bba9558be49abf9",
-      "observed": "2026-12-13T19:24:43.235544+00:00"
+      "observed": "2026-12-13T20:10:59.108448+00:00"
     }
   ],
   "audit": [
     {
+      "id": 26,
+      "timestamp": "2026-12-13T20:10:59.138629+00:00",
+      "actor": "rule-engine",
+      "action": "alert.linked",
+      "target": "44757adc-a446-42f2-b9d4-13a89854ce15",
+      "detail": "{\"event_id\":\"modelfortress:fca6ec9aea12d5c3b93298d3:2952066345846884326ddb50\",\"rule_version\":\"1.6\"}"
+    },
+    {
+      "id": 25,
+      "timestamp": "2026-12-13T20:10:59.138376+00:00",
+      "actor": "ModelFortress",
+      "action": "event.accepted",
+      "target": "modelfortress:fca6ec9aea12d5c3b93298d3:2952066345846884326ddb50",
+      "detail": "{}"
+    },
+    {
+      "id": 24,
+      "timestamp": "2026-12-13T20:10:59.137338+00:00",
+      "actor": "ModelFortress",
+      "action": "event.accepted",
+      "target": "modelfortress:fca6ec9aea12d5c3b93298d3:3d7e28f64abb6593a8f8262b",
+      "detail": "{}"
+    },
+    {
+      "id": 23,
+      "timestamp": "2026-12-13T20:10:59.133927+00:00",
+      "actor": "ModelFortress",
+      "action": "event.accepted",
+      "target": "modelfortress:fca6ec9aea12d5c3b93298d3:4929bd40c39ac974cba2ec9f",
+      "detail": "{}"
+    },
+    {
       "id": 22,
-      "timestamp": "2026-12-13T19:24:43.255024+00:00",
+      "timestamp": "2026-12-13T20:10:59.130667+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:4a3144636e2260e88cf3f303",
@@ -514,7 +605,7 @@
     },
     {
       "id": 21,
-      "timestamp": "2026-12-13T19:24:43.253598+00:00",
+      "timestamp": "2026-12-13T20:10:59.128507+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:dbdbc277c6db82c42edbc6a5",
@@ -522,7 +613,7 @@
     },
     {
       "id": 20,
-      "timestamp": "2026-12-13T19:24:43.252311+00:00",
+      "timestamp": "2026-12-13T20:10:59.126370+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:80a16118e6d46af085cd0aaa",
@@ -530,7 +621,7 @@
     },
     {
       "id": 19,
-      "timestamp": "2026-12-13T19:24:43.251191+00:00",
+      "timestamp": "2026-12-13T20:10:59.125336+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:68304b927656fdb148a0cded",
@@ -538,15 +629,15 @@
     },
     {
       "id": 18,
-      "timestamp": "2026-12-13T19:24:43.249913+00:00",
+      "timestamp": "2026-12-13T20:10:59.123563+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "d1ab7666-5350-4ef5-95b4-9e25ee2e70b1",
-      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:a6365a50fe7b1a2ed2b85683\",\"rule_version\":\"1.3\"}"
+      "target": "5e69db6c-f323-42f7-b265-d44ea524723d",
+      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:a6365a50fe7b1a2ed2b85683\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 17,
-      "timestamp": "2026-12-13T19:24:43.249766+00:00",
+      "timestamp": "2026-12-13T20:10:59.123452+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:a6365a50fe7b1a2ed2b85683",
@@ -554,7 +645,7 @@
     },
     {
       "id": 16,
-      "timestamp": "2026-12-13T19:24:43.248577+00:00",
+      "timestamp": "2026-12-13T20:10:59.121716+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:69466650f382612e705a57c3",
@@ -562,15 +653,15 @@
     },
     {
       "id": 15,
-      "timestamp": "2026-12-13T19:24:43.247137+00:00",
+      "timestamp": "2026-12-13T20:10:59.119992+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "9f346b64-a55b-4503-abcc-a33d01cf1634",
-      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:41a2f92cb87c9010e37a5a21\",\"rule_version\":\"1.3\"}"
+      "target": "d223592d-d9a9-4776-afb9-a29df49d6401",
+      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:41a2f92cb87c9010e37a5a21\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 14,
-      "timestamp": "2026-12-13T19:24:43.246988+00:00",
+      "timestamp": "2026-12-13T20:10:59.119848+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:41a2f92cb87c9010e37a5a21",
@@ -578,15 +669,15 @@
     },
     {
       "id": 13,
-      "timestamp": "2026-12-13T19:24:43.245554+00:00",
+      "timestamp": "2026-12-13T20:10:59.118618+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "94bbbe46-5cae-4793-9518-db89b021444c",
-      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:a76400c80489bb696d65380c\",\"rule_version\":\"1.3\"}"
+      "target": "2bc8dbca-c26b-454c-9f09-7f3459333f2e",
+      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:a76400c80489bb696d65380c\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 12,
-      "timestamp": "2026-12-13T19:24:43.245400+00:00",
+      "timestamp": "2026-12-13T20:10:59.118509+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:a76400c80489bb696d65380c",
@@ -594,15 +685,15 @@
     },
     {
       "id": 11,
-      "timestamp": "2026-12-13T19:24:43.244081+00:00",
+      "timestamp": "2026-12-13T20:10:59.117503+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "adada375-fab1-41ba-bf3e-6294db66780c",
-      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:9adc77f1b2681f68662e8e7b\",\"rule_version\":\"1.3\"}"
+      "target": "68297078-0d9d-4d20-ab1a-ea187200cc2f",
+      "detail": "{\"event_id\":\"tradeshield:3e144d8819b0fb94f8578caa:9adc77f1b2681f68662e8e7b\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 10,
-      "timestamp": "2026-12-13T19:24:43.243930+00:00",
+      "timestamp": "2026-12-13T20:10:59.117391+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:9adc77f1b2681f68662e8e7b",
@@ -610,7 +701,7 @@
     },
     {
       "id": 9,
-      "timestamp": "2026-12-13T19:24:43.242713+00:00",
+      "timestamp": "2026-12-13T20:10:59.116421+00:00",
       "actor": "TradeShield",
       "action": "event.accepted",
       "target": "tradeshield:3e144d8819b0fb94f8578caa:4bcf3e0d5bc9a33b03f9f0d5",
@@ -618,15 +709,15 @@
     },
     {
       "id": 8,
-      "timestamp": "2026-12-13T19:24:43.240013+00:00",
+      "timestamp": "2026-12-13T20:10:59.113398+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "9aafbbe9-7479-4b0c-9bfa-1694be6d59e4",
-      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:b51b5f336893ef745dad44bd\",\"rule_version\":\"1.3\"}"
+      "target": "8de41eab-5622-4e9a-865e-778f6ba211cc",
+      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:b51b5f336893ef745dad44bd\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 7,
-      "timestamp": "2026-12-13T19:24:43.239860+00:00",
+      "timestamp": "2026-12-13T20:10:59.113290+00:00",
       "actor": "MarketSentinel",
       "action": "event.accepted",
       "target": "marketsentinel:5cf4246047edab803c6089e0:b51b5f336893ef745dad44bd",
@@ -634,15 +725,15 @@
     },
     {
       "id": 6,
-      "timestamp": "2026-12-13T19:24:43.238518+00:00",
+      "timestamp": "2026-12-13T20:10:59.111637+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "8c48ea2d-d499-4fbf-98af-1d05041add0b",
-      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:6779bdeac9ef958314d21435\",\"rule_version\":\"1.3\"}"
+      "target": "269e90f3-61a9-4346-84e2-f0f0e9de642f",
+      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:6779bdeac9ef958314d21435\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 5,
-      "timestamp": "2026-12-13T19:24:43.238365+00:00",
+      "timestamp": "2026-12-13T20:10:59.111527+00:00",
       "actor": "MarketSentinel",
       "action": "event.accepted",
       "target": "marketsentinel:5cf4246047edab803c6089e0:6779bdeac9ef958314d21435",
@@ -650,15 +741,15 @@
     },
     {
       "id": 4,
-      "timestamp": "2026-12-13T19:24:43.237152+00:00",
+      "timestamp": "2026-12-13T20:10:59.109797+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "9a837a74-5e62-4e13-8f8e-e5f65497b9b1",
-      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:c8a42667d3086eabfb7f5272\",\"rule_version\":\"1.3\"}"
+      "target": "c55ce09f-8da6-480a-bff6-fa0693dcd5e1",
+      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:c8a42667d3086eabfb7f5272\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 3,
-      "timestamp": "2026-12-13T19:24:43.236996+00:00",
+      "timestamp": "2026-12-13T20:10:59.109679+00:00",
       "actor": "MarketSentinel",
       "action": "event.accepted",
       "target": "marketsentinel:5cf4246047edab803c6089e0:c8a42667d3086eabfb7f5272",
@@ -666,15 +757,15 @@
     },
     {
       "id": 2,
-      "timestamp": "2026-12-13T19:24:43.235794+00:00",
+      "timestamp": "2026-12-13T20:10:59.108678+00:00",
       "actor": "rule-engine",
       "action": "alert.linked",
-      "target": "c3633a58-d74d-424c-8a21-e07553f6f2c9",
-      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:9607e677f66bb97983d68f06\",\"rule_version\":\"1.3\"}"
+      "target": "d2d1e371-310b-42ca-8903-28bf217095fe",
+      "detail": "{\"event_id\":\"marketsentinel:5cf4246047edab803c6089e0:9607e677f66bb97983d68f06\",\"rule_version\":\"1.6\"}"
     },
     {
       "id": 1,
-      "timestamp": "2026-12-13T19:24:43.235631+00:00",
+      "timestamp": "2026-12-13T20:10:59.108523+00:00",
       "actor": "MarketSentinel",
       "action": "event.accepted",
       "target": "marketsentinel:5cf4246047edab803c6089e0:9607e677f66bb97983d68f06",

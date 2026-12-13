@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "source_revision": "1b68121d29c7fb638ffba36ab321bd0c18d2f79a",
+  "run_id": "modelfortress-release-fixtures",
+  "events": [
+    {
+      "id": "release-1.0",
+      "version": "1.0",
+      "scenario": "unmodified",
+      "allowed": true,
+      "checks": {
+        "approval_signature": true,
+        "release_signature": true,
+        "artifact_digest": true,
+        "evidence_binding": true,
+        "policy": true,
+        "separation": true
+      }
+    },
+    {
+      "id": "release-1.1",
+      "version": "1.1",
+      "scenario": "unmodified",
+      "allowed": true,
+      "checks": {
+        "approval_signature": true,
+        "release_signature": true,
+        "artifact_digest": true,
+        "evidence_binding": true,
+        "policy": true,
+        "separation": true
+      }
+    },
+    {
+      "id": "release-tamper",
+      "version": "1.1",
+      "scenario": "controlled_artifact_modification",
+      "allowed": false,
+      "checks": {
+        "approval_signature": true,
+        "release_signature": true,
+        "artifact_digest": false,
+        "evidence_binding": true,
+        "policy": true,
+        "separation": true
+      }
+    }
+  ]
+}
