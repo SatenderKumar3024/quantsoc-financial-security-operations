@@ -80,7 +80,7 @@
         "remaining": 3000000,
         "limit": 10000000
       },
-      "durationMs": 0.3547849999999997,
+      "durationMs": 0.3418849999999978,
       "time": 1,
       "mlDown": false
     },
@@ -142,7 +142,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.015478000000001657,
+      "durationMs": 0.015278000000002123,
       "time": 2,
       "mlDown": false
     },
@@ -205,7 +205,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.06837900000000019,
+      "durationMs": 0.041046999999998945,
       "time": 3,
       "mlDown": false
     },
@@ -268,7 +268,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.007789000000002488,
+      "durationMs": 0.011442000000002395,
       "time": 4,
       "mlDown": false
     },
@@ -341,7 +341,7 @@
         "remaining": -6000000,
         "limit": 6000000
       },
-      "durationMs": 0.04994800000000055,
+      "durationMs": 0.08190199999999948,
       "time": 5,
       "mlDown": false
     },
@@ -404,7 +404,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.00648299999999935,
+      "durationMs": 0.011170999999997377,
       "time": 6,
       "mlDown": false
     },
@@ -477,7 +477,7 @@
         "remaining": -2000000,
         "limit": 10000000
       },
-      "durationMs": 0.016243000000002894,
+      "durationMs": 0.024225000000001273,
       "time": 7,
       "mlDown": true
     },
@@ -539,7 +539,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.004253000000002061,
+      "durationMs": 0.007244000000000028,
       "time": 8,
       "mlDown": false
     },
@@ -605,7 +605,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.010753999999998598,
+      "durationMs": 0.019064999999997667,
       "time": 9,
       "mlDown": false
     },
@@ -671,7 +671,7 @@
       ],
       "order": null,
       "risk": null,
-      "durationMs": 0.011993000000000364,
+      "durationMs": 0.019244999999997958,
       "time": 10,
       "mlDown": false
     }

@@ -34,7 +34,7 @@
         "event_id": "marketsentinel:5cf4246047edab803c6089e0:9607e677f66bb97983d68f06",
         "duplicate": false,
         "alert": true,
-        "incident_id": "f4bcb5b5-9956-4933-8c6d-6a98c108605f",
+        "incident_id": "c3633a58-d74d-424c-8a21-e07553f6f2c9",
         "correlated": false,
         "severity": "high"
       },
@@ -42,7 +42,7 @@
         "event_id": "marketsentinel:5cf4246047edab803c6089e0:c8a42667d3086eabfb7f5272",
         "duplicate": false,
         "alert": true,
-        "incident_id": "a07ae77f-7ee0-413c-a0a1-439962405c57",
+        "incident_id": "9a837a74-5e62-4e13-8f8e-e5f65497b9b1",
         "correlated": false,
         "severity": "high"
       },
@@ -50,7 +50,7 @@
         "event_id": "marketsentinel:5cf4246047edab803c6089e0:6779bdeac9ef958314d21435",
         "duplicate": false,
         "alert": true,
-        "incident_id": "4db95e5c-8dc2-4a20-bfef-9484143a90a7",
+        "incident_id": "8c48ea2d-d499-4fbf-98af-1d05041add0b",
         "correlated": false,
         "severity": "high"
       },
@@ -58,7 +58,7 @@
         "event_id": "marketsentinel:5cf4246047edab803c6089e0:b51b5f336893ef745dad44bd",
         "duplicate": false,
         "alert": true,
-        "incident_id": "78e8ae0d-a693-4a98-bd3a-f7572da5e941",
+        "incident_id": "9aafbbe9-7479-4b0c-9bfa-1694be6d59e4",
         "correlated": false,
         "severity": "high"
       }
@@ -68,7 +68,7 @@
     "source": "TradeShield",
     "source_revision": "8ac612f344de0fde5831dd6394fcbd07a51423e0",
     "run_id": "tradeshield-defensive-fixture",
-    "export_sha256": "957d668c52ec728e6dc7f455ef9eb241fb0bd6ccbe6183afee3dd46d37685719",
+    "export_sha256": "b00b672576e89e13271e0228f40c0fac094ffa1ccfa1e52600b37f31930d5210",
     "time_basis": "synthetic sequence anchored at 2026-01-01T00:00:00+00:00",
     "mapping": [
       {
@@ -134,7 +134,7 @@
         "event_id": "tradeshield:3e144d8819b0fb94f8578caa:9adc77f1b2681f68662e8e7b",
         "duplicate": false,
         "alert": true,
-        "incident_id": "80359210-44d0-4579-b089-f381cd289143",
+        "incident_id": "adada375-fab1-41ba-bf3e-6294db66780c",
         "correlated": false,
         "severity": "medium"
       },
@@ -142,7 +142,7 @@
         "event_id": "tradeshield:3e144d8819b0fb94f8578caa:a76400c80489bb696d65380c",
         "duplicate": false,
         "alert": true,
-        "incident_id": "4128ac1b-127e-4783-b247-02d0481b97be",
+        "incident_id": "94bbbe46-5cae-4793-9518-db89b021444c",
         "correlated": false,
         "severity": "high"
       },
@@ -150,7 +150,7 @@
         "event_id": "tradeshield:3e144d8819b0fb94f8578caa:41a2f92cb87c9010e37a5a21",
         "duplicate": false,
         "alert": true,
-        "incident_id": "134bec15-d827-47a4-a6d2-3c16cd6d3aec",
+        "incident_id": "9f346b64-a55b-4503-abcc-a33d01cf1634",
         "correlated": false,
         "severity": "high"
       },
@@ -163,7 +163,7 @@
         "event_id": "tradeshield:3e144d8819b0fb94f8578caa:a6365a50fe7b1a2ed2b85683",
         "duplicate": false,
         "alert": true,
-        "incident_id": "2bfb289b-9208-45db-b87f-077e6a45d180",
+        "incident_id": "d1ab7666-5350-4ef5-95b4-9e25ee2e70b1",
         "correlated": false,
         "severity": "high"
       },
