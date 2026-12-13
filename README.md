@@ -1,6 +1,6 @@
 <div align="center">
 
-# QuantSOC · v1.5
+# QuantSOC · v1.6
 
 ![QuantSOC financial security operations](docs/assets/hero.svg)
 
@@ -14,7 +14,7 @@
 
 </div>
 
-> Executable local defensive laboratory. No real trading, external containment, live data or production certification. MarketSentinel and TradeShield synthetic outputs are consumed through pinned, tested export adapters. ModelFortress is represented by a synthetic fixture; no live service integration.
+> Executable local defensive laboratory. No real trading, external containment, live data or production certification. MarketSentinel and TradeShield synthetic outputs are consumed through pinned, tested export adapters. ModelFortress exports actual pinned-engine release verification outcomes; no live service integration.
 
 ## Launch · Interactive HTML and numbered visual execution
 
@@ -40,6 +40,7 @@ Open the checked-out HTML in a browser, not in GitHub's source viewer. The stand
 | Asset intelligence | Source event and distinct entity counts, intensity matrix, proportional treemap |
 | Architecture | Component boundaries and trust assumptions |
 | Simulation lab | Eleven scenarios, event-by-event playback and actual engine response |
+| Behaviour analytics | Role-aware Isolation Forest, measured rules comparison, synthetic window scoring and persisted evidence |
 | Visual explorer | Six numbered control nodes, stage animation, delivery history, offline seek, interactive architecture atlas |
 
 **Event-by-event processing (v1.4):** prepare a scenario and use Play / Pause / Step with 0.5, 1 or 2 second intervals. Each server-mode step runs the actual Python engine, commits one delivery, and updates charts, the processing trace, and the recent event stream. Auto refresh independently polls for new producer events every second. Offline mode plays previously generated frames, not new processing. [Playback guide](docs/playback.md).
@@ -72,7 +73,7 @@ The release workflow writes real Chromium captures to the repository after succe
 
 [Source contracts and reproducibility](docs/integration.md) · [Generated upstream evidence](integrations/generated/) · [Security boundaries](docs/security.md).
 
-The CI integration job runs the actual pinned MarketSentinel and TradeShield engines, imports their synthetic exports and tests idempotent redelivery and identity isolation. Receipts link upstream IDs to QuantSOC event IDs. [ModelFortress](https://github.com/SatenderKumar3024/modelfortress-ai-security-lab) currently contains its initial README; its integration remains a fixture until an engine is available.
+The CI integration job runs the actual pinned MarketSentinel, TradeShield and ModelFortress engines, imports their synthetic exports and tests idempotent redelivery and identity isolation. Receipts link upstream IDs to QuantSOC event IDs. ModelFortress is now included through verified release outcomes and a controlled artifact-tampering case generated from its actual Python engine.
 
 ## 04 · System architecture
 
@@ -146,11 +147,15 @@ Environment variables: QUANTSOC_DB, QUANTSOC_PORT, QUANTSOC_ANALYST_TOKEN, QUANT
 - POST /api/playback/step: analyst, JSON {"run_id":"...","cursor":0}; processes one delivery, cursor retries return the same result.
 - POST /api/transition: role-authorized incident_id and action.
 
+## Behaviour analytics (v1.6)
+
+Open Behaviour analytics and load measured evaluation. The role-specific 40-tree Isolation Forest uses independent seeded training, normal validation and held-out synthetic windows, with a fixed validation-derived threshold. Compare recall, precision and false-positive rate with a deterministic rule baseline. Analysts can score and record four predefined fixtures; approvers can read results only. Window evidence is stored transactionally with its digest, and external producers cannot assert behavioural outcomes. Recorded HTML supports evaluation but cannot create new records. See [methodology](docs/ueba.md).
+
 ## 10 · Engineering evidence and limitations
 
 [CI workflow runs](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions) · [Benchmark protocol](docs/benchmark.md). Run `python benchmarks/run.py --runs 100` to measure your hardware. No unmeasured accuracy or performance claims.
 
-No continuously connected live services or QuantSOC-trained ML/UEBA, external evidence checkpoint, SSO, production TLS, distributed ingestion, rate limiting, retention automation, organizational independence or external remediation. See the capability matrix for precise boundaries. A synthetic alert is not proof of financial misconduct.
+No continuously connected live services or representative real-world UEBA validation, external evidence checkpoint, SSO, production TLS, distributed ingestion, rate limiting, retention automation, organizational independence or external remediation. See the capability matrix for precise boundaries. A synthetic alert is not proof of financial misconduct.
 
 References: [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [OCSF](https://github.com/ocsf/ocsf-schema), [Sigma](https://github.com/SigmaHQ/sigma), [OpenTelemetry log model](https://opentelemetry.io/docs/specs/otel/logs/data-model/). Engineering references, not claims of conformance.
 
