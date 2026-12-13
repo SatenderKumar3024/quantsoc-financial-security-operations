@@ -46,6 +46,15 @@ class HttpTests(unittest.TestCase):
         for action,role,expected in [("investigate","analyst",200),("request","analyst",200),("approve","analyst",403),("approve","approver",200),("recover","analyst",200),("resolve","analyst",200)]:
             self.assertEqual(self.req("/api/transition",role,{"incident_id":i,"action":action})[0],expected)
         self.assertEqual(json.loads(self.req("/api/state","analyst")[1])["metrics"]["open_incidents"],0)
+    def test_ueba_access(self):
+        self.assertEqual(self.req("/api/ueba")[0],403)
+        self.assertEqual(self.req("/api/ueba","TradeShield")[0],403)
+        self.assertEqual(self.req("/api/ueba","approver",{"scenario":"normal_trader"})[0],403)
+        self.assertEqual(self.req("/api/ueba","analyst",{"scenario":"bad"})[0],400)
+        self.assertEqual(self.req("/api/ueba","analyst")[0],200)
+        status,body=self.req("/api/ueba","analyst",{"scenario":"unusual_service"})
+        self.assertEqual(status,200)
+        self.assertEqual(len(json.loads(self.req("/api/state","analyst")[1])["behavior"]),1)
     def test_schema_and_scenario_rejection(self):
         self.assertEqual(self.req("/api/events","TradeShield",{})[0],400)
         self.assertEqual(self.req("/api/replay","analyst",{"scenario":"bad"})[0],400)
