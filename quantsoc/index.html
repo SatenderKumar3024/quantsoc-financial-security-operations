@@ -46,7 +46,7 @@ async function api(path,body){
   if(path==="/api/state")return offlineFrame?offlineFrame.state:OFFLINE_DATA.snapshots[recording].state;
   if(path==="/api/replay"){if(!Object.hasOwn(OFFLINE_DATA.snapshots,body.scenario))throw Error("Unknown recorded snapshot");recording=body.scenario;offlineFrame=null;return OFFLINE_DATA.snapshots[recording].result}
   if(path==="/api/playback/start"){const frames=OFFLINE_DATA.frames[body.scenario];if(!frames)throw Error("Unknown recorded scenario");offlineFrame=frames[0];return {run_id:body.scenario,scenario:body.scenario,cursor:0,total:frames.length-1,complete:false}}
-  if(path==="/api/playback/step"){const frames=OFFLINE_DATA.frames[body.run_id],f=frames?.[body.cursor+1];if(!f)throw Error("Invalid recorded cursor");offlineFrame=f;return f.step}
+  if(path==="/api/playback/step"){const frames=OFFLINE_DATA.frames[body.run_id],f=frames?.[body.cursor+1];if(!f)throw Error("Invalid recorded cursor");offlineFrame=f;return {...f.step,run_id:body.run_id}}
   throw Error("Offline recorded replay cannot authorize actions");
  }
  const o={headers:{Authorization:"Bearer "+$("token").value},cache:"no-store"};if(body!==undefined){o.method="POST";o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}
