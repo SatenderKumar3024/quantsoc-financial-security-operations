@@ -10,8 +10,9 @@ ANCHOR = "2026-01-01T00:00:00+00:00"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_ROWS = 2000
 REVISIONS = {
-    "MarketSentinel": "575ce3bbe7b4a5bd5615be820fb05993b103fd19",
-    "TradeShield": "8ac612f344de0fde5831dd6394fcbd07a51423e0",
+    "MarketSentinel": "4fc052ed7c2efb60aa88ad863cc9ccb4beb21105",
+    "TradeShield": "82166b1087b938fec7b0490926999d21639df7bb",
+    "ModelFortress": "1b68121d29c7fb638ffba36ab321bd0c18d2f79a",
 }
 
 def token(value):
@@ -58,6 +59,14 @@ def normalize(source, raw):
                   "surveillance.model_unavailable" if category=="MODEL_UNAVAILABLE" else "surveillance.integrity")
             identity=account
             asset=instrument
+        elif source=="ModelFortress":
+            category=text_id(row.get("scenario"))
+            identity="model-release-service"
+            asset="surveillance-"+text_id(row.get("version"))
+            allowed=row.get("allowed"); checks=row.get("checks")
+            if type(allowed) is not bool or not isinstance(checks,dict) or not checks or any(type(v) is not bool for v in checks.values()) or allowed!=(len(checks)==6 and all(checks.values())):
+                raise ValueError("Invalid model verification outcome")
+            kind="release.verified" if allowed else "release.denied"
         else:
             category=text_id(row.get("reason"))
             identity=text_id(row.get("identity"))
