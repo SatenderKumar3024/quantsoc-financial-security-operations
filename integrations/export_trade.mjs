@@ -9,4 +9,4 @@ for(const n of [0,2,4,7,9,10,11,12,13,14]){
   const r=lab.analyzeNext();
   if(r)reviews.push(r);
 }
-await writeFile(process.argv[3],JSON.stringify({synthetic:true,source_revision:"8ac612f344de0fde5831dd6394fcbd07a51423e0",run_id:"tradeshield-defensive-fixture",events,reviews},null,2)+"\n");
+await writeFile(process.argv[3],JSON.stringify({synthetic:true,source_revision:"82166b1087b938fec7b0490926999d21639df7bb",run_id:"tradeshield-defensive-fixture",events,reviews},null,2)+"\n");

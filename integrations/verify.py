@@ -10,7 +10,7 @@ out=Path(sys.argv[1])
 with tempfile.TemporaryDirectory() as d:
     store=Store(str(Path(d)/"integration.db"))
     receipts=[]
-    for source,name in [("MarketSentinel","market-export.json"),("TradeShield","trade-export.json")]:
+    for source,name in [("MarketSentinel","market-export.json"),("TradeShield","trade-export.json"),("ModelFortress","model-export.json")]:
         raw=(out/name).read_bytes()
         receipt=ingest_export(store,source,raw)
         assert receipt["results"] and any(r.get("alert") for r in receipt["results"])
@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as d:
         assert all(r["duplicate"] for r in repeat["results"])
         receipts.append(receipt)
     state=store.state()
-    assert {r["source"] for r in state["analytics"]["sources"]}=={"MarketSentinel","TradeShield"}
+    assert {r["source"] for r in state["analytics"]["sources"]}=={"MarketSentinel","TradeShield","ModelFortress"}
     assert state["metrics"]["critical_open"]==0, "Unverified identity joins must not correlate"
     (out/"integration-receipts.json").write_text(json.dumps(receipts,indent=2)+"\n")
     (out/"integration-state.json").write_text(json.dumps(state,indent=2)+"\n")

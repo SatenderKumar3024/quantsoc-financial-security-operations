@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from quantsoc.core import Store
 from quantsoc.simulation import Playback, OPTIONS
+from quantsoc.ueba import evaluation
 ROOT=Path(__file__).resolve().parents[1]
 def main():
     snapshots={}
@@ -32,7 +33,7 @@ def main():
         state=json.loads(Path(sys.argv[1]).read_text())
         snapshots["upstream_imports"]={"result":{"recorded":True},"state":state}
     html=(ROOT/"quantsoc/index.html").read_text()
-    encoded=json.dumps({"snapshots":snapshots,"frames":frames},separators=(",",":"),allow_nan=False).replace("<","\\u003c")
+    encoded=json.dumps({"snapshots":snapshots,"frames":frames,"ueba":evaluation()},separators=(",",":"),allow_nan=False).replace("<","\\u003c")
     marker="const OFFLINE_DATA = null;"
     if html.count(marker)!=1:
         raise RuntimeError("Offline data marker missing or duplicated")

@@ -1,28 +1,28 @@
-# Capability and acceptance matrix — v1.5
+# Capability and acceptance matrix — v1.6
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
 | Authenticated ingestion and source binding | Implemented | HTTP + core tests |
 | Schema, UTC, idempotency | Implemented | core tests |
 | Four source types | Synthetic replay and API plus pinned upstream export adapters | scenario tests |
-| Deterministic rules | Eight versioned rules | Detection workspace |
+| Deterministic rules | Nine versioned rules | Detection workspace |
 | Correlation | Exact entity, 300 s, paired event types | positive and negative tests |
 | Incident workflow | Analyst and approver roles | HTTP end-to-end test |
 | Evidence checks | SHA-256 normalized record | modified digest regression |
-| Operational dashboard | Nine interactive views, actual database counts and global playback controls | local HTTP application |
+| Operational dashboard | Ten interactive views, actual database counts and global playback controls | local HTTP application |
 | Event search | Latest 100 events | explorer |
 | Visualization | Source/state bars, severity donut, minute activity, event disposition Sankey, source treemap, heat tiles, evidence graph, audit timeline | dashboard |
 | Scenario laboratory | Eleven fixtures and cursor-driven playback | scenario tests and browser tests |
 | Evidence export | Current authenticated snapshot, bounded records | Evidence workspace |
 | Infrastructure health | Synthetic feed interruption rule | scenario |
 | Production SIEM / SOAR | Excluded | local lab only |
-| ML/UEBA | No QuantSOC-trained detector; source ML findings can be imported | pinned upstream integration tests |
+| ML/UEBA | Role-aware 40-tree Isolation Forest and rules baseline; four synthetic scoring scenarios | independent evaluation, HTTP, unit and browser tests |
 | External tamper-evident audit | Not implemented | local SQLite trust limitation |
 | Real response, market or broker connection | Excluded | simulation only |
 | GitHub Pages | Not deployed | private repository; local and generated offline replay |
 | Benchmarks | CI smoke measurements; no production claim | benchmark script |
 
-MarketSentinel and TradeShield are integrated through tested offline export contracts. They are not continuously connected services. ModelFortress is specified in the supplied Project 03 design; no corresponding repository was found in the accessible account list at review time.
+MarketSentinel, TradeShield and ModelFortress are integrated through tested offline export contracts. They are not continuously connected services. ModelFortress is integrated through the actual pinned verification engine with clean and modified release fixtures. New results are established by the v1.6 CI run.
 
 Browser regression and screenshot capture: tests/browser.mjs and the Actions browser job. Results are established by workflow execution, not this document.
 

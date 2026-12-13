@@ -83,6 +83,15 @@ try {
   assert.equal(extra.status,200);
   await page.waitForFunction(()=>document.querySelector('#metrics .metric strong')?.textContent==='20');
   await page.locator('#live').click();
+  await page.locator('button[data-view="ueba"]').click();
+  await page.locator('#uebaeval').click();
+  await page.locator('#uebacomparison').waitFor();
+  assert.match(await page.locator('#uebacomparison').innerText(),/isolation_forest/);
+  await page.locator('#uebascenario').selectOption('unusual_service');
+  await page.locator('#uebarun').click();
+  await page.waitForFunction(()=>document.querySelector('#uebascore')?.textContent.includes('threshold'));
+  assert.match(await page.locator('#uebarecords').innerText(),/unusual_service/);
+  await page.screenshot({path:'artifacts/behavior-analytics.png',fullPage:true});
   assert.deepEqual(errors,[]);
   console.log('Browser smoke passed: charts, replay, authorization, recovery, audit; 5 screenshots captured; playback, pause/resume and external producer auto refresh verified.');
 }finally{

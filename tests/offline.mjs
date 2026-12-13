@@ -38,7 +38,11 @@ try{
  await page.locator('#scenario').selectOption('upstream_imports');
  await page.locator('#replay').click();
  await page.waitForFunction(()=>document.querySelector('#replayresult')?.textContent.includes('recorded'));
- assert.equal(await page.locator('#metrics .metric strong').first().textContent(),'14');
+ assert.equal(await page.locator('#metrics .metric strong').first().textContent(),'17');
+ await page.locator('button[data-view="ueba"]').click();
+ assert.equal(await page.locator('#uebarun').isDisabled(),true);
+ await page.locator('#uebaeval').click();
+ await page.locator('#uebacomparison').waitFor();
  await page.locator('button[data-view="cases"]').click();
  assert.equal(await page.locator('#caseview button').count(),0);
  assert.deepEqual(errors,[]);

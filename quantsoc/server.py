@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from .core import Store
 from .simulation import Playback
+from .ueba import evaluation, simulate
 
 def make_handler(store, tokens):
     page = Path(__file__).with_name("index.html").read_bytes()
@@ -46,10 +47,18 @@ def make_handler(store, tokens):
             if not isinstance(result,dict):
                 raise ValueError("Expected JSON object")
             return result
+        def valid_origin(self):
+            port=self.server.server_port
+            return self.headers.get("Host") in (f"127.0.0.1:{port}",f"localhost:{port}") and self.headers.get("Origin") in (None,f"http://127.0.0.1:{port}",f"http://localhost:{port}")
         def do_GET(self):
+            if not self.valid_origin():
+                return self.send_payload(403,{"error":"Forbidden"})
             try:
                 if self.path == "/":
                     self.send_payload(200,page,"text/html; charset=utf-8")
+                elif self.path == "/api/ueba":
+                    if self.role() not in {"analyst","approver"}: raise PermissionError("Unauthorized")
+                    self.send_payload(200,evaluation())
                 elif self.path == "/api/state":
                     if self.role() not in {"analyst","approver"}:
                         raise PermissionError("Unauthorized")
@@ -59,6 +68,8 @@ def make_handler(store, tokens):
             except PermissionError:
                 self.send_payload(403,{"error":"Forbidden"})
         def do_POST(self):
+            if not self.valid_origin():
+                return self.send_payload(403,{"error":"Forbidden"})
             try:
                 role = self.role()
                 data = self.body()
@@ -66,6 +77,9 @@ def make_handler(store, tokens):
                     if role in {"analyst","approver"}:
                         raise PermissionError("Producer required")
                     result = store.ingest(data,role)
+                elif self.path == "/api/ueba":
+                    if role != "analyst": raise PermissionError("Analyst required")
+                    result=simulate(store,data.get("scenario"))
                 elif self.path == "/api/replay":
                     if role != "analyst":
                         raise PermissionError("Analyst required")
@@ -105,6 +119,7 @@ def main():
         tokens[role] = token
     store = Store(os.environ.get("QUANTSOC_DB","quantsoc.db"))
     host = os.environ.get("QUANTSOC_HOST","127.0.0.1")
+    if host!="127.0.0.1": raise SystemExit("Synthetic server requires loopback host 127.0.0.1")
     port = int(os.environ.get("QUANTSOC_PORT","8765"))
     server = ThreadingHTTPServer((host,port),make_handler(store,tokens))
     print(f"QuantSOC laboratory: http://{host}:{port}",flush=True)

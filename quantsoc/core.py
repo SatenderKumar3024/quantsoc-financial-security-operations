@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 from contextlib import contextmanager
 
-RULE_VERSION = "1.3"
+RULE_VERSION = "1.6"
 RULES = {
     ("TradeShield", "identity.anomaly"): "high",
     ("TradeShield", "identity.authorization_denied"): "high",
@@ -17,6 +17,7 @@ RULES = {
     ("MarketSentinel", "surveillance.integrity"): "high",
     ("MarketSentinel", "surveillance.model_unavailable"): "high",
     ("Infrastructure", "feed.interrupted"): "high",
+    ("Infrastructure", "behavior.anomaly"): "high",
 }
 SOURCES = {s for s, _ in RULES}
 FIELDS = {"event_id", "source", "event_type", "event_time", "entity_id", "asset_id", "synthetic"}
@@ -68,6 +69,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS incidents(id TEXT PRIMARY KEY, entity TEXT NOT NULL, status TEXT NOT NULL, severity TEXT NOT NULL, created TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS evidence(incident_id TEXT REFERENCES incidents(id), event_id TEXT UNIQUE REFERENCES events(id), PRIMARY KEY(incident_id,event_id));
             CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, timestamp TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL, detail TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS behavior_windows(event_id TEXT PRIMARY KEY REFERENCES events(id), body TEXT NOT NULL, digest TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS event_correlation ON events(entity,epoch,source);
             """)
     @contextmanager
@@ -83,8 +85,15 @@ class Store:
     def audit(self, db, actor, action, target, detail):
         db.execute("INSERT INTO audit(timestamp,actor,action,target,detail) VALUES(?,?,?,?,?)",
                    (utcnow(),actor,action,target,canonical(detail)))
-    def ingest(self, event, source):
+    def ingest(self, event, source, *, analysis=None):
         event, epoch = validate(event, source)
+        behavior = event["event_type"] in {"behavior.anomaly","behavior.normal"}
+        if behavior:
+            if source!="Infrastructure" or not isinstance(analysis,dict) or type(analysis.get("alert")) is not bool or analysis["alert"]!=(event["event_type"]=="behavior.anomaly"):
+                raise ValueError("Behaviour event requires internal analysis")
+        elif analysis is not None:
+            raise ValueError("Unexpected analysis")
+        analysis_body=canonical(analysis) if behavior else None
         body = canonical(event)
         key = event["event_id"]
         with self.connect() as db:
@@ -93,9 +102,15 @@ class Store:
             if existing:
                 if existing["body"] != body or existing["digest"] != digest(body):
                     raise ValueError("Event ID conflict or integrity failure")
+                if behavior:
+                    stored=db.execute("SELECT body,digest FROM behavior_windows WHERE event_id=?",(key,)).fetchone()
+                    if not stored or stored["body"]!=analysis_body or digest(stored["body"])!=stored["digest"]:
+                        raise ValueError("Behaviour evidence conflict")
                 return {"event_id": key, "duplicate": True}
             db.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?,?)",
                        (key, source, event["event_type"], event["entity_id"], epoch, body, digest(body), utcnow()))
+            if behavior:
+                db.execute("INSERT INTO behavior_windows VALUES(?,?,?)",(key,analysis_body,digest(analysis_body)))
             self.audit(db, source, "event.accepted", key, {})
             severity = RULES.get((source, event["event_type"]))
             if not severity:
@@ -137,7 +152,8 @@ class Store:
                 raise PermissionError("Role not authorized")
             if action == "approve":
                 evidence = db.execute("SELECT e.body,e.digest FROM events e JOIN evidence v ON v.event_id=e.id WHERE v.incident_id=?", (incident_id,)).fetchall()
-                if not evidence or any(digest(e["body"]) != e["digest"] for e in evidence):
+                behavior_evidence=db.execute("SELECT e.kind,b.body,b.digest FROM events e JOIN evidence v ON v.event_id=e.id LEFT JOIN behavior_windows b ON b.event_id=e.id WHERE v.incident_id=? AND e.kind IN ('behavior.anomaly','behavior.normal')",(incident_id,)).fetchall()
+                if not evidence or any(digest(e["body"]) != e["digest"] for e in evidence) or any(e["body"] is None or digest(e["body"])!=e["digest"] for e in behavior_evidence):
                     raise ValueError("Evidence integrity verification failed")
             db.execute("UPDATE incidents SET status=? WHERE id=?", (allowed[1],incident_id))
             self.audit(db,role,action,incident_id,{"from":row["status"],"to":allowed[1],"simulation":True})
@@ -177,6 +193,7 @@ class Store:
                 "alerts":db.execute("SELECT COUNT(*) FROM alerts").fetchone()[0],
                 "open_incidents":db.execute("SELECT COUNT(*) FROM incidents WHERE status!='resolved'").fetchone()[0],
                 "critical_open":db.execute("SELECT COUNT(*) FROM incidents WHERE severity='critical' AND status!='resolved'").fetchone()[0]},
+                "behavior":[{"event_id":r["event_id"],"analysis":json.loads(r["body"]),"digest":r["digest"],"verified":digest(r["body"])==r["digest"]} for r in db.execute("SELECT b.* FROM behavior_windows b JOIN events e ON e.id=b.event_id ORDER BY e.observed DESC LIMIT 100")],
                 "incidents":incidents,
                 "events":[dict(r) for r in db.execute("SELECT id,source,kind,entity,observed FROM events ORDER BY observed DESC LIMIT 100")],
                 "audit":[dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC LIMIT 100")]}
