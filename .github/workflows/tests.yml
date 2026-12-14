@@ -71,6 +71,12 @@ jobs:
           ref: 1b68121d29c7fb638ffba36ab321bd0c18d2f79a
           path: upstream/model
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SatenderKumar3024/ai-agent-prompt-injection-lab
+          ref: a27bc13745ff5d096134e52eb011b1be3d4e21d7
+          path: upstream/agent
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -86,6 +92,9 @@ jobs:
           /tmp/model-env/bin/python integrations/export_model.py upstream/model integrations/generated/model-export.json
           python -m quantsoc.ueba > integrations/generated/ueba-evaluation.json
           python integrations/verify.py integrations/generated
+          python -m venv /tmp/agent-env
+          /tmp/agent-env/bin/pip install -e upstream/agent
+          /tmp/agent-env/bin/python integrations/verify_agentguard.py upstream/agent integrations/generated/integration-state.json integrations/generated/agentguard-integration.json
           python scripts/build_replay.py integrations/generated/integration-state.json
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
@@ -128,5 +137,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/screenshots docs/replay.html docs/visual-lab.html integrations/generated
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish verified QuantSOC v1.6 visual and integration evidence"
+          git commit -m "Publish verified QuantSOC hybrid and integration evidence"
           git push origin HEAD:main
