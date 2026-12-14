@@ -9,7 +9,7 @@ from uuid import uuid4
 
 FEATURES=("request_count","denial_fraction","sensitive_access_count","session_minutes")
 ROLES=("trader","service")
-VERSION="ueba-iforest-v1"
+VERSION="ueba-hybrid-v2"
 def fixture(rng,role,positive=False):
     if role not in ROLES: raise ValueError("Unknown role")
     count=rng.randint(8,26) if role=="trader" else rng.randint(90,220)
@@ -55,28 +55,57 @@ def model(role):
     threshold=scores[ceil(.98*len(scores))-1]
     return forest,threshold,[mean(x[i] for x in train) for i in range(len(FEATURES))]
 
-def assess(role,row):
-    forest,threshold,baseline=model(role);score=forest.score(row)
-    return {"model":VERSION,"role":role,"features":dict(zip(FEATURES,row)),"baseline":dict(zip(FEATURES,baseline)),
-            "score":score,"threshold":threshold,"alert":score>threshold,
-            "scope":"synthetic window; score is not probability or proof of misconduct"}
+def rule_decision(role,row):
+    return row[1]>=.30 or row[2]>(5 if role=="trader" else 14)
 
 def metrics(labels,decisions):
     tp=sum(y and a for y,a in zip(labels,decisions));fp=sum(not y and a for y,a in zip(labels,decisions))
     tn=sum(not y and not a for y,a in zip(labels,decisions));fn=sum(y and not a for y,a in zip(labels,decisions))
     return {"tp":tp,"fp":fp,"tn":tn,"fn":fn,"precision":tp/(tp+fp) if tp+fp else None,"recall":tp/(tp+fn),"fpr":fp/(fp+tn)}
 
+@lru_cache(maxsize=2)
+def hybrid_policy(role):
+    forest,legacy,_=model(role)
+    seed=400 if role=="trader" else 410
+    rng=Random(seed);rows=[];labels=[]
+    for i in range(2000):
+        positive=i%10==0
+        row=fixture(rng,role,positive)
+        labels.append(positive);rows.append((rule_decision(role,row),forest.score(row)))
+    base=metrics(labels,[rule for rule,score in rows])
+    # Fixed search on validation only. A no-ML fallback remains a valid candidate.
+    best=None
+    for threshold in sorted({1.0,legacy,*[score for rule,score in rows]}):
+        result=metrics(labels,[rule or score>threshold for rule,score in rows])
+        if result["fpr"]>max(.02,base["fpr"]):continue
+        key=(result["recall"],-result["fpr"],threshold)
+        if best is None or key>best[0]:best=(key,threshold,result)
+    return {"threshold":best[1],"validation_seed":seed,"validation":best[2],"rules_validation":base}
+
+def assess(role,row):
+    forest,legacy,baseline=model(role);score=forest.score(row)
+    policy=hybrid_policy(role);threshold=policy["threshold"]
+    rule=rule_decision(role,row);ml=score>threshold
+    return {"model":VERSION,"role":role,"features":dict(zip(FEATURES,row)),"baseline":dict(zip(FEATURES,baseline)),
+            "score":score,"threshold":threshold,"alert":rule or ml,"rule_alert":rule,"ml_alert":ml,
+            "legacy_threshold":legacy,"scope":"synthetic window; rule OR calibrated ML; score is not probability or proof of misconduct"}
+
 @lru_cache(maxsize=1)
 def evaluation():
     out={}
     for role in ROLES:
-        rng=Random(500 if role=="trader" else 510);labels=[];ai=[];rules=[]
+        seed=600 if role=="trader" else 610
+        rng=Random(seed);labels=[];ai=[];rules=[];hybrid=[]
         for i in range(1000):
-            positive=i%10==0;row=fixture(rng,role,positive)
-            labels.append(positive);ai.append(assess(role,row)["alert"])
-            rules.append(row[1]>=.30 or row[2]>(5 if role=="trader" else 14))
-        out[role]={"isolation_forest":metrics(labels,ai),"rules":metrics(labels,rules),"n":len(labels),"threshold":model(role)[1]}
-    return {"version":VERSION,"roles":out,"scope":"Independent seeded feature-window test; 10% labelled synthetic positives; not real session or incident accuracy","threshold_policy":"98th percentile of separate normal validation windows; strictly greater triggers review"}
+            positive=i%10==0;row=fixture(rng,role,positive);a=assess(role,row)
+            labels.append(positive);ai.append(a["score"]>a["legacy_threshold"])
+            rules.append(a["rule_alert"]);hybrid.append(a["alert"])
+        h=metrics(labels,hybrid);base=metrics(labels,rules)
+        out[role]={"isolation_forest":metrics(labels,ai),"rules":base,"hybrid":h,"n":len(labels),
+                   "threshold":hybrid_policy(role)["threshold"],"policy":hybrid_policy(role),"test_seed":seed,
+                   "incremental_recall":h["recall"]-base["recall"],"target_met":h["recall"]>=.85 and h["fpr"]<=.02}
+    return {"version":VERSION,"roles":out,"scope":"Fresh frozen seeds 600/610; 10% labelled synthetic positives; not real session or incident accuracy",
+            "threshold_policy":"Rule OR forest score above threshold selected on separate labelled validation windows (400/410), FPR budget 2%; legacy normal-only forest retained for comparison"}
 
 def simulate(store,scenario):
     if scenario not in ("normal_trader","normal_service","unusual_trader","unusual_service"):raise ValueError("Unknown behavioural scenario")
