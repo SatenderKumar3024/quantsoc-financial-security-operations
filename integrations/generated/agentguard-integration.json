@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "agentguard_revision": "a27bc13745ff5d096134e52eb011b1be3d4e21d7",
+  "imported_incident_evidence": 9,
+  "verified_domains": 3,
+  "viewer_denials": 3,
+  "audit_verified": true,
+  "scope": "Pinned upstream engines to QuantSOC to AgentGuard local snapshot; not continuous streaming"
+}

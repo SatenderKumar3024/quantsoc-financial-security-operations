@@ -1,51 +1,119 @@
 {
-  "version": "ueba-iforest-v1",
+  "version": "ueba-hybrid-v2",
   "roles": {
     "trader": {
       "isolation_forest": {
-        "tp": 25,
+        "tp": 24,
         "fp": 19,
         "tn": 881,
-        "fn": 75,
-        "precision": 0.5681818181818182,
-        "recall": 0.25,
+        "fn": 76,
+        "precision": 0.5581395348837209,
+        "recall": 0.24,
         "fpr": 0.021111111111111112
       },
       "rules": {
-        "tp": 82,
+        "tp": 81,
         "fp": 0,
         "tn": 900,
-        "fn": 18,
+        "fn": 19,
         "precision": 1.0,
-        "recall": 0.82,
+        "recall": 0.81,
         "fpr": 0.0
       },
+      "hybrid": {
+        "tp": 82,
+        "fp": 8,
+        "tn": 892,
+        "fn": 18,
+        "precision": 0.9111111111111111,
+        "recall": 0.82,
+        "fpr": 0.008888888888888889
+      },
       "n": 1000,
-      "threshold": 0.5918949077746573
+      "threshold": 0.6033545349123834,
+      "policy": {
+        "threshold": 0.6033545349123834,
+        "validation_seed": 400,
+        "validation": {
+          "tp": 157,
+          "fp": 18,
+          "tn": 1782,
+          "fn": 43,
+          "precision": 0.8971428571428571,
+          "recall": 0.785,
+          "fpr": 0.01
+        },
+        "rules_validation": {
+          "tp": 156,
+          "fp": 0,
+          "tn": 1800,
+          "fn": 44,
+          "precision": 1.0,
+          "recall": 0.78,
+          "fpr": 0.0
+        }
+      },
+      "test_seed": 600,
+      "incremental_recall": 0.009999999999999898,
+      "target_met": false
     },
     "service": {
       "isolation_forest": {
-        "tp": 7,
-        "fp": 12,
-        "tn": 888,
-        "fn": 93,
-        "precision": 0.3684210526315789,
-        "recall": 0.07,
-        "fpr": 0.013333333333333334
+        "tp": 5,
+        "fp": 14,
+        "tn": 886,
+        "fn": 95,
+        "precision": 0.2631578947368421,
+        "recall": 0.05,
+        "fpr": 0.015555555555555555
       },
       "rules": {
-        "tp": 73,
+        "tp": 70,
         "fp": 0,
         "tn": 900,
-        "fn": 27,
+        "fn": 30,
         "precision": 1.0,
-        "recall": 0.73,
+        "recall": 0.7,
         "fpr": 0.0
       },
+      "hybrid": {
+        "tp": 72,
+        "fp": 18,
+        "tn": 882,
+        "fn": 28,
+        "precision": 0.8,
+        "recall": 0.72,
+        "fpr": 0.02
+      },
       "n": 1000,
-      "threshold": 0.6071908256765394
+      "threshold": 0.6024288205274163,
+      "policy": {
+        "threshold": 0.6024288205274163,
+        "validation_seed": 410,
+        "validation": {
+          "tp": 148,
+          "fp": 28,
+          "tn": 1772,
+          "fn": 52,
+          "precision": 0.8409090909090909,
+          "recall": 0.74,
+          "fpr": 0.015555555555555555
+        },
+        "rules_validation": {
+          "tp": 144,
+          "fp": 0,
+          "tn": 1800,
+          "fn": 56,
+          "precision": 1.0,
+          "recall": 0.72,
+          "fpr": 0.0
+        }
+      },
+      "test_seed": 610,
+      "incremental_recall": 0.020000000000000018,
+      "target_met": false
     }
   },
-  "scope": "Independent seeded feature-window test; 10% labelled synthetic positives; not real session or incident accuracy",
-  "threshold_policy": "98th percentile of separate normal validation windows; strictly greater triggers review"
+  "scope": "Fresh frozen seeds 600/610; 10% labelled synthetic positives; not real session or incident accuracy",
+  "threshold_policy": "Rule OR forest score above threshold selected on separate labelled validation windows (400/410), FPR budget 2%; legacy normal-only forest retained for comparison"
 }
