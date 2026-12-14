@@ -28,6 +28,7 @@ python -m venv .model-env
 python integrations/verify.py integrations/generated
 python -m quantsoc.adapters MarketSentinel integrations/generated/market-export.json --db quantsoc.db
 python -m quantsoc.adapters TradeShield integrations/generated/trade-export.json --db quantsoc.db
+python -m quantsoc.adapters ModelFortress integrations/generated/model-export.json --db quantsoc.db
 python -m quantsoc.server
 ~~~
 
