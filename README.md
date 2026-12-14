@@ -167,3 +167,9 @@ The CI browser job executes the actual dashboard in Chromium, tests the unauthor
 ## Live processing verification
 
 [Playback controls and precise semantics](docs/playback.md). Browser CI exercises incremental ingestion, pause/resume, separate producer delivery while auto refresh is enabled, and the standalone offline file with no network. See the actual workflow result before asserting a successful release.
+
+## Final audit correction — UEBA hybrid v2
+
+Historical v1 forest recall: 25% trader, 7% service; rule recall: 82% trader, 73% service. The updated runtime preserves rules as the baseline and adds only validation-selected complementary forest signals. New frozen test seeds are separate from calibration. `python -m quantsoc.ueba` and CI report actual precision, recall, FPR, incremental recall and target status. This is synthetic feature-window research, not a real incident classifier.
+
+Roadmap: independently validated behaviour windows, externally anchored audit evidence, verified five-project integration, and reviewed public synthetic demo. The repository remains private pending an explicit visibility decision.
