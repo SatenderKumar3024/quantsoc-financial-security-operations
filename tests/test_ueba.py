@@ -10,15 +10,20 @@ class BehaviorTests(unittest.TestCase):
  def test_evaluation(self):
   report=evaluation();self.assertEqual(report,evaluation())
   for role in ROLES:
-   for classifier in ("isolation_forest","rules"):
+   for classifier in ("isolation_forest","rules","hybrid"):
     m=report["roles"][role][classifier]
     self.assertEqual(m["tp"]+m["fn"],100);self.assertEqual(m["tn"]+m["fp"],900)
     self.assertTrue(0<=m["recall"]<=1 and 0<=m["fpr"]<=1)
+ def test_validation_and_hybrid(self):
+  for role,r in evaluation()["roles"].items():
+   self.assertNotEqual(r["test_seed"],r["policy"]["validation_seed"])
+   self.assertGreaterEqual(r["hybrid"]["recall"],r["rules"]["recall"])
+   self.assertLessEqual(r["policy"]["validation"]["fpr"],.02)
  def test_record_and_integrity(self):
   for scenario in ("normal_trader","normal_service","unusual_trader","unusual_service"):
    result=simulate(self.store,scenario)
    self.assertEqual(result["analysis"]["alert"],result["result"]["alert"])
-   self.assertEqual(result["analysis"]["alert"],result["analysis"]["score"]>result["analysis"]["threshold"])
+   self.assertEqual(result["analysis"]["alert"],result["analysis"]["rule_alert"] or result["analysis"]["ml_alert"])
   records=self.store.state()["behavior"];self.assertEqual(len(records),4);self.assertTrue(all(r["verified"] for r in records))
   with self.store.connect() as db:db.execute("UPDATE behavior_windows SET digest='invalid'")
   self.assertTrue(all(not r["verified"] for r in self.store.state()["behavior"]))
