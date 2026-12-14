@@ -39,3 +39,7 @@ Version 1.3 adds source-specific integration receipts, persistent screenshot gal
 ## v1.5 visual execution
 
 [Visual audit](visual-audit.md): six numbered logical nodes from actual committed delivery outcomes, stage animation and inspection, history, offline seek, conventional HTML entry, interactive component atlas and responsive browser evidence. No stage-level timing claim; no public hosting. Verification status is recorded by the CI workflow and generated screenshot publication.
+
+## Current v1.6 release evidence
+
+[Post-merge run 49157846391](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions/runs/49157846391) verified 30 tests per Python version, Chromium, three-producer integration and evidence publication. The committed v1.6 snapshot contains 17 events, 9 alerts and 9 open cases. Earlier release evidence is historical. The v2 hybrid correction is measured by the new CI evaluation, not inferred from this historical snapshot.
