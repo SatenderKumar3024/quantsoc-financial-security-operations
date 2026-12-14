@@ -11,3 +11,12 @@ The model operates on synthetic feature windows rather than deriving features fr
 ## v2 audit correction
 
 The v1 historical test (seeds 500/510) found trader forest recall 25% versus rules 82%, service forest recall 7% versus rules 73%. The new rule OR forest policy keeps the existing rule decisions and selects an additional forest threshold using 2,000 labelled validation windows per role (seeds 400/410) under a 2% validation FPR budget. Fresh frozen test seeds 600/610 compare legacy forest, unchanged rules and hybrid. If no complementary forest signal meets the budget, the rule-only fallback remains valid. Report actual incremental recall and FPR; target 85% recall and at most 2% FPR is a research target, not a guaranteed result. No use of the historical test data for tuning. Runtime emits rule_alert and ml_alert independently; the incident decision is their logical OR.
+
+### Fresh test results (run 49232461850)
+
+| Role | Legacy forest recall | Rules recall | Hybrid recall | Hybrid FPR | Incremental recall vs rules |
+|---|---:|---:|---:|---:|---:|
+| Trader | 24% | 81% | 82% | 0.889% | +1 pp |
+| Service | 5% | 70% | 72% | 2.000% | +2 pp |
+
+The incremental ML benefit is small: 3 additional positives and 26 additional false positives over rule-only across 2,000 fresh windows. Neither role meets 85% recall. The hybrid is an experimental complementary review signal, not evidence of a materially superior detector. [Evaluation run](https://github.com/SatenderKumar3024/quantsoc-financial-security-operations/actions/runs/49232461850).
